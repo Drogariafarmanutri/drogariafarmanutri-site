@@ -525,7 +525,7 @@
     if (!c || document.getElementById("natal-css")) return;
     document.documentElement.classList.add("natal");
     var l = document.createElement("link");
-    l.id = "natal-css"; l.rel = "stylesheet"; l.href = "natal.css?v=1";
+    l.id = "natal-css"; l.rel = "stylesheet"; l.href = "natal.css?v=2";
     document.head.appendChild(l);
     var cor = document.querySelector('meta[name="theme-color"]');
     if (cor) cor.setAttribute("content", "#0E5A2C");
@@ -564,7 +564,8 @@
     if (!c) return "";
     var max = 0;
     lista.forEach(function (p) { max = Math.max(max, descontoMax(p)); });
-    return '<section class="banner banner--natal" aria-roledescription="banner"><div>' +
+    return '<section class="banner banner--natal" aria-roledescription="banner">' +
+      '<span class="natal__brilho" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><div>' +
       '<p class="natal__sel">Especial de Natal</p>' +
       '<h2>' + esc(c.titulo || "Ofertas Natalinas") + '</h2>' +
       '<p>' + (max >= 10 ? "Até <strong>" + max + "% OFF</strong> nos produtos mais vendidos das nossas lojas." :

@@ -22,3 +22,16 @@ h1{font-size:24px;line-height:1.25;margin:0 0 6px}.marca{color:var(--sub);margin
 footer{max-width:1040px;margin:24px auto;padding:0 16px 32px;font-size:13px;color:var(--sub)}footer h2{font-size:15px;color:var(--txt)}
 footer ul{padding-left:18px}
 @media (max-width:720px){.prod{grid-template-columns:1fr;padding:14px;gap:14px}h1{font-size:20px}.preco{font-size:28px}.topo img{height:42px}}
+
+/* Tema de Natal (periodo em NATAL_DE / NATAL_ATE no paginas_google.py) */
+body{background-color:#F7F2EC;background-image:radial-gradient(circle at 20px 20px,rgba(200,16,46,.07) 2px,transparent 2.5px),radial-gradient(circle at 70px 60px,rgba(14,90,44,.07) 2px,transparent 2.5px);background-size:100px 90px}
+.topo{position:relative;border-bottom:4px solid #E9C46A;margin-bottom:26px}
+.topo::after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='26' viewBox='0 0 160 26'%3E%3Cpath d='M0 2 Q40 16 80 2 T160 2' fill='none' stroke='%23083D1E' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M0 2 Q40 16 80 2 T160 2' fill='none' stroke='%231A7A3E' stroke-width='3' stroke-dasharray='2 3'/%3E%3Cpath d='M0 3 Q40 17 80 3 T160 3' fill='none' stroke='%23E9C46A' stroke-width='1.2'/%3E%3Ccircle cx='40' cy='15' r='5.5' fill='%23C8102E'/%3E%3Ccircle cx='120' cy='15' r='5.5' fill='%23E9C46A'/%3E%3Cellipse cx='14' cy='12' rx='2.6' ry='4' fill='%23FFE08A'/%3E%3Cellipse cx='66' cy='12' rx='2.6' ry='4' fill='%23FF6B6B'/%3E%3Cellipse cx='94' cy='12' rx='2.6' ry='4' fill='%23FFE08A'/%3E%3Cellipse cx='146' cy='12' rx='2.6' ry='4' fill='%2368D391'/%3E%3C/svg%3E") repeat-x 0 0/160px 26px}
+main::before{content:"\2605  Ofertas Natalinas Farmanutri  \2605";display:block;text-align:center;margin:0 0 14px;padding:10px 14px;border-radius:12px;color:#E9C46A;font:italic 800 clamp(18px,3.4vw,26px)/1.2 Georgia,"Times New Roman",serif;letter-spacing:.01em;background:radial-gradient(circle at 12% 30%,rgba(255,255,255,.8) 0 1.4px,transparent 2px),radial-gradient(circle at 78% 70%,rgba(255,255,255,.7) 0 1.4px,transparent 2px),radial-gradient(120% 160% at 80% 20%,#E3263B 0,#C8102E 40%,#8E0B1F 100%);box-shadow:inset 0 0 0 3px #E9C46A;text-shadow:0 2px 0 #7A4E0E}
+h1::before{content:"\2605";color:#B8862B;margin-right:8px;font-size:.8em;vertical-align:.08em}
+.prod{border:2px solid #E9C46A;box-shadow:0 0 0 4px rgba(14,90,44,.12)}
+.grade li{border-color:#EADBB0;box-shadow:inset 0 -3px 0 #E9C46A}
+.grade .v{color:#C8102E}.preco{color:#C8102E}
+.btn--site{background:#C8102E}.btn--whats{background:#0E5A2C}
+.cats a{border-color:#EADBB0}.cats a:hover{background:#0E5A2C;color:#fff;border-color:#0E5A2C}
+footer{border-top:4px solid #E9C46A;padding-top:12px}footer h2{color:#0E5A2C}
