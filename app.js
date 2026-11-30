@@ -506,8 +506,76 @@
   // Os produtos vem de "curva_a" no catalogo.json (curva A de vendas, em promocao, sem medicamento): curva_a.py no sv-matriz.
   var BF_PADRAO = { de: "2026-11-23", ate: "2026-11-30" };
   function bfConf() {
+    if (natalConf()) return null; // no periodo de Natal vale o tema natalino
     var c = CFG.black_friday === undefined ? BF_PADRAO : CFG.black_friday;
     return c && noPeriodo(c) ? c : null;
+  }
+  /* ================= Natal ================= */
+  // Periodo padrao abaixo. Para mudar ou desligar, no config.js:
+  //   natal: { de: "2026-11-30", ate: "2026-12-25", titulo: "Ofertas Natalinas", neve: true }   ou   natal: null
+  // O visual fica em natal.css (so e carregado no periodo). Os produtos da vitrine de Natal sao os mesmos
+  // da Black Friday: curva A em promocao, sem medicamento.
+  var NATAL_PADRAO = { de: "2026-11-30", ate: "2026-12-25", titulo: "Ofertas Natalinas", neve: true };
+  function natalConf() {
+    var c = CFG.natal === undefined ? NATAL_PADRAO : CFG.natal;
+    return c && noPeriodo(c) ? c : null;
+  }
+  function natalTema() {
+    var c = natalConf();
+    if (!c || document.getElementById("natal-css")) return;
+    document.documentElement.classList.add("natal");
+    var l = document.createElement("link");
+    l.id = "natal-css"; l.rel = "stylesheet"; l.href = "natal.css?v=1";
+    document.head.appendChild(l);
+    var cor = document.querySelector('meta[name="theme-color"]');
+    if (cor) cor.setAttribute("content", "#0E5A2C");
+    // Festao com luzes logo abaixo do cabecalho
+    var cab = document.querySelector(".cab");
+    if (cab && !cab.querySelector(".festao")) {
+      var f = document.createElement("div");
+      f.className = "festao"; f.setAttribute("aria-hidden", "true");
+      cab.appendChild(f);
+    }
+    // Neve caindo (leve; desliga sozinha para quem pede menos movimento)
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (c.neve !== false && !calmo && !document.querySelector(".neve")) {
+      var n = document.createElement("div"), h = "";
+      n.className = "neve"; n.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < 36; i++) {
+        h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;animation-duration:' + (9 + Math.random() * 12).toFixed(1) +
+          's;animation-delay:-' + (Math.random() * 20).toFixed(1) + 's;width:' + (3 + Math.random() * 5).toFixed(1) +
+          'px;opacity:' + (0.45 + Math.random() * 0.5).toFixed(2) + '"></i>';
+      }
+      n.innerHTML = h;
+      document.body.appendChild(n);
+    }
+  }
+  var ENFEITE_SVG = '<svg viewBox="0 0 200 220" aria-hidden="true">' +
+    '<path d="M100 0v34" stroke="#E9C46A" stroke-width="3"/>' +
+    '<rect x="84" y="30" width="32" height="20" rx="4" fill="#E9C46A"/><rect x="84" y="44" width="32" height="5" fill="#C9962E"/>' +
+    '<circle cx="100" cy="128" r="80" fill="#C8102E"/>' +
+    '<circle cx="100" cy="128" r="80" fill="url(#brilhoEnf)"/>' +
+    '<path d="M24 112c50 18 102 18 152 0M22 140c52 18 104 18 156 0" stroke="#E9C46A" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+    '<path d="M100 104l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#FFF3C4"/>' +
+    '<ellipse cx="72" cy="86" rx="18" ry="10" fill="#fff" opacity=".35" transform="rotate(-30 72 86)"/>' +
+    '<defs><radialGradient id="brilhoEnf" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs></svg>';
+  function slideNatal(lista) {
+    var c = natalConf();
+    if (!c) return "";
+    var max = 0;
+    lista.forEach(function (p) { max = Math.max(max, descontoMax(p)); });
+    return '<section class="banner banner--natal" aria-roledescription="banner"><div>' +
+      '<p class="natal__sel">Especial de Natal</p>' +
+      '<h2>' + esc(c.titulo || "Ofertas Natalinas") + '</h2>' +
+      '<p>' + (max >= 10 ? "Até <strong>" + max + "% OFF</strong> nos produtos mais vendidos das nossas lojas." :
+        "Preços especiais para presentear e cuidar de quem você ama.") + ' Enquanto durar o estoque.</p>' +
+      '<a class="botao botao--natal" href="#ofertas" data-ir="ofertas">Ver as ofertas</a></div>' +
+      '<div class="banner__arte" aria-hidden="true">' + ENFEITE_SVG + '</div></section>';
+  }
+  function secaoNatal(lista) {
+    if (!natalConf() || !lista.length) return "";
+    return faixaProdutos("Ofertas Natalinas: mais vendidos com desconto" + (estado.loja !== "todas" ? " no " + nomeLoja(estado.loja) : ""),
+      lista, "#ofertas", 'data-ir="ofertas"').replace('<section class="secao">', '<section class="secao secao--natal" id="natal">');
   }
   var BF_CSS = [
     "html.bf .faixa{background:#000;color:#FFD200}",
@@ -535,7 +603,7 @@
   }
   // Curva A em promocao na loja escolhida: maior desconto primeiro, com foto antes de sem foto, ate 18
   function bfProdutos() {
-    if (!bfConf()) return [];
+    if (!bfConf() && !natalConf()) return [];
     var lista = (dados.curva_a || []).map(function (id) { return porId[String(id)]; }).filter(function (p) {
       return p && !p.rx && !p.consulta && !p.med && visivel(p, estado.loja) && promoDe(p, estado.loja) && descontoMax(p) >= 5;
     });
@@ -557,7 +625,7 @@
       '<div class="banner__arte" aria-hidden="true"><span class="banner__pct">%</span></div></section>';
   }
   function secaoBF(lista) {
-    if (!lista.length) return "";
+    if (!bfConf() || !lista.length) return "";
     return faixaProdutos("Black Friday: mais vendidos com desconto" + (estado.loja !== "todas" ? " no " + nomeLoja(estado.loja) : ""),
       lista, "#ofertas", 'data-ir="ofertas"').replace('<section class="secao">', '<section class="secao secao--bf" id="black-friday">');
   }
@@ -678,8 +746,9 @@
   }
 
   function montarAvisos() {
-    var bfc = bfConf();
-    var faixas = (bfc ? [{ texto: "Black Friday Farmanutri: ofertas nos mais vendidos" + (bfc.ate ? " até " + dataCurta(bfc.ate) : ""), botao: "Ver ofertas", link: "#ofertas", estilo: "bf" }] : [])
+    var bfc = bfConf(), nat = natalConf();
+    var faixas = (nat ? [{ texto: (nat.titulo || "Ofertas Natalinas") + " Farmanutri: presentes e cuidados com preço especial" + (nat.ate ? " até " + dataCurta(nat.ate) : ""), botao: "Ver ofertas", link: "#ofertas", estilo: "natal" }] : [])
+      .concat(bfc ?[{ texto: "Black Friday Farmanutri: ofertas nos mais vendidos" + (bfc.ate ? " até " + dataCurta(bfc.ate) : ""), botao: "Ver ofertas", link: "#ofertas", estilo: "bf" }] : [])
       .concat((CFG.faixas || []).filter(noPeriodo).filter(function (f) { return f.texto && (!f.codigo || produtoDestaque(f.codigo)); }));
     var el = $("aviso");
     if (!el) return;
@@ -791,7 +860,7 @@
     var tema = slideTema();
     // Ordem: Black Friday (no periodo), campanha de indicacao (sempre), destaques manuais, 1a oferta do dia, tema do dia,
     // demais ofertas do dia, banners fixos
-    var slides = [slideBF(bf), slideIndicacao(indicacao)].filter(Boolean).concat(destaques, doDia.slice(0, 1), tema ? [tema] : [], doDia.slice(1), banners);
+    var slides = [slideNatal(bf), slideBF(bf), slideIndicacao(indicacao)].filter(Boolean).concat(destaques, doDia.slice(0, 1), tema ? [tema] : [], doDia.slice(1), banners);
     banners = slides.join("");
 
     var beneficios = [
@@ -832,7 +901,7 @@
           '<button class="seta seta--dir" type="button" data-banner="1" aria-label="Próximo banner">' + icone("seta", ' width="20" height="20"') + '</button>' +
           '<div class="banners__pontos" id="banners-pontos">' + slides.map(function (b, i) { return '<button type="button" data-ponto="' + i + '" aria-label="Banner ' + (i + 1) + '"></button>'; }).join("") + '</div>' : "") +
         '</div>' : "") +
-      secaoBF(bf) +
+      secaoNatal(bf) + secaoBF(bf) +
       '<ul class="beneficios">' + beneficios + '</ul>' +
       htmlEncartes() +
       (circulos ? '<section class="secao"><div class="secao__topo"><h2>Categorias</h2></div><div class="circulos">' + circulos + '</div></section>' : "") +
@@ -1251,6 +1320,7 @@
   function iniciar(json) {
     dados = json;
     bfTema();
+    natalTema();
     dados.categorias = dados.categorias || [];
     dados.lojas.forEach(function (l) { lojaPorId[String(l.id)] = l; });
     dados.categorias.forEach(function (c) { c._nome = nomeCategoria(c.nome); c._qtd = 0; catPorId[c.id] = c; });
