@@ -1,4 +1,14 @@
 {
-    "atualizado": "2026-11-30T00:00:00-03:00",
-    "encartes": []
+    "atualizado": "2026-11-30T07:00:04-03:00",
+    "encartes": [
+        {
+            "id": "9fp6c9",
+            "titulo": "Oferta do dia",
+            "oferta": true,
+            "imagens": [
+                "encartes/9fp6c9-1-141d48eb7b.jpg"
+            ],
+            "ate": "2026-11-30"
+        }
+    ]
 }
