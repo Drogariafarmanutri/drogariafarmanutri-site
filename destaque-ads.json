@@ -1,29 +1,29 @@
 {
- "gerado_em": "2026-11-29T06:00-03:00",
- "dia": "2026-11-29",
+ "gerado_em": "2026-11-30T06:00-03:00",
+ "dia": "2026-11-30",
  "ativo": true,
  "produto": {
-  "id": 42795,
-  "nome": "Repelente Xo Inseto Locao Family Care",
-  "preco": 17.98,
-  "promo_min": 13.39,
-  "promo_max": 13.39,
-  "desconto": 26,
+  "id": 16817,
+  "nome": "Alicate Mundial para Cuticulas Ref 522",
+  "preco": 32.24,
+  "promo_min": 22.69,
+  "promo_max": 22.69,
+  "desconto": 30,
   "lojas": [
    "Joao Alves",
    "Maracana",
    "Interlagos",
    "Sao Geraldo"
   ],
-  "estoque": 42
+  "estoque": 71
  },
- "url": "https://drogariafarmanutri.com.br/?produto=42795",
+ "url": "https://drogariafarmanutri.com.br/?produto=16817",
  "anuncio": {
   "titulos": [
-   "Repelente Xo Inseto Locao",
-   "Repelente Xo Inseto",
-   "Por R$ 13,39",
-   "26% de desconto",
+   "Alicate Mundial para Cuticulas",
+   "Alicate Mundial",
+   "Por R$ 22,69",
+   "30% de desconto",
    "Promoção da semana",
    "Farmanutri Montes Claros",
    "Peça pelo WhatsApp",
@@ -32,18 +32,18 @@
    "4 lojas em Montes Claros"
   ],
   "descricoes": [
-   "Repelente Xo Inseto Locao Family Care de R$ 17,98 por R$ 13,39. Promoção da semana.",
+   "Alicate Mundial para Cuticulas Ref 522 de R$ 32,24 por R$ 22,69. Promoção da semana.",
    "Monte o pedido no site, envie pelo WhatsApp e retire na loja mais perto de você.",
    "Drogaria Popular Farmanutri: 4 lojas em Montes Claros. Veja o estoque de cada loja.",
    "Oferta válida enquanto durar o estoque, nas lojas Farmanutri de Montes Claros."
   ],
   "caminho1": "promocao",
-  "caminho2": "repelente"
+  "caminho2": "alicate"
  },
  "palavras_chave": [
-  "repelente xo inseto locao family care",
-  "repelente xo inseto locao",
-  "repelente xo inseto"
+  "alicate mundial para cuticulas ref 522",
+  "alicate mundial para cuticulas",
+  "alicate mundial"
  ],
- "versao": "01af8baf49ec"
+ "versao": "37a54acaac19"
 }
