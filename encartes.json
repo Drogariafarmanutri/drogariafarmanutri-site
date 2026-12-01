@@ -1,14 +1,4 @@
 {
-    "atualizado": "2026-11-30T22:01:52-03:00",
-    "encartes": [
-        {
-            "id": "p97huy",
-            "titulo": "Oferta do dia",
-            "oferta": true,
-            "imagens": [
-                "encartes/p97huy-1-2c1a7c1810.jpg"
-            ],
-            "ate": "2026-11-30"
-        }
-    ]
+    "atualizado": "2026-12-01T00:00:01-03:00",
+    "encartes": []
 }
