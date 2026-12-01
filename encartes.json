@@ -1,4 +1,14 @@
 {
-    "atualizado": "2026-12-01T00:00:01-03:00",
-    "encartes": []
+    "atualizado": "2026-12-01T07:00:05-03:00",
+    "encartes": [
+        {
+            "id": "kv8p26",
+            "titulo": "Oferta do dia",
+            "oferta": true,
+            "imagens": [
+                "encartes/kv8p26-1-3a76271439.jpg"
+            ],
+            "ate": "2026-12-01"
+        }
+    ]
 }
