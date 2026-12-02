@@ -1,14 +1,4 @@
 {
-    "atualizado": "2026-12-01T22:01:23-03:00",
-    "encartes": [
-        {
-            "id": "zy8ttj",
-            "titulo": "Oferta do dia",
-            "oferta": true,
-            "imagens": [
-                "encartes/zy8ttj-1-9122838f44.jpg"
-            ],
-            "ate": "2026-12-01"
-        }
-    ]
+    "atualizado": "2026-12-02T00:00:01-03:00",
+    "encartes": []
 }
