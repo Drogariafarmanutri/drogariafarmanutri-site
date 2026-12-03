@@ -1,4 +1,14 @@
 {
-    "atualizado": "2026-12-03T00:00:00-03:00",
-    "encartes": []
+    "atualizado": "2026-12-03T07:00:06-03:00",
+    "encartes": [
+        {
+            "id": "q7mnan",
+            "titulo": "Oferta do dia",
+            "oferta": true,
+            "imagens": [
+                "encartes/q7mnan-1-add4cfd98d.jpg"
+            ],
+            "ate": "2026-12-03"
+        }
+    ]
 }
