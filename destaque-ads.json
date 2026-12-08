@@ -1,25 +1,26 @@
 {
- "gerado_em": "2026-12-07T06:00-03:00",
- "dia": "2026-12-07",
+ "gerado_em": "2026-12-08T06:00-03:00",
+ "dia": "2026-12-08",
  "ativo": true,
  "produto": {
-  "id": 57259,
-  "nome": "Nutren Senior Gratis",
-  "preco": 182.14,
-  "promo_min": 144.89,
-  "promo_max": 144.89,
-  "desconto": 20,
+  "id": 51360,
+  "nome": "Fralda Descartável Huggies Natural Care Mega Rn",
+  "preco": 51.57,
+  "promo_min": 45.99,
+  "promo_max": 45.99,
+  "desconto": 11,
   "lojas": [
-   "Joao Alves"
+   "Joao Alves",
+   "Maracana"
   ],
-  "estoque": 5
+  "estoque": 7
  },
- "url": "https://drogariafarmanutri.com.br/?produto=57259",
+ "url": "https://drogariafarmanutri.com.br/?produto=51360",
  "anuncio": {
   "titulos": [
-   "Nutren Senior Gratis",
-   "Por R$ 144,89",
-   "20% de desconto",
+   "Fralda Descartável Huggies",
+   "Por R$ 45,99",
+   "11% de desconto",
    "Promoção da semana",
    "Farmanutri Montes Claros",
    "Peça pelo WhatsApp",
@@ -28,16 +29,18 @@
    "4 lojas em Montes Claros"
   ],
   "descricoes": [
-   "Nutren Senior Gratis de R$ 182,14 por R$ 144,89. Promoção da semana.",
+   "Fralda Descartável Huggies Natural Care Mega de R$ 51,57 por R$ 45,99. Promoção da semana.",
    "Monte o pedido no site, envie pelo WhatsApp e retire na loja mais perto de você.",
    "Drogaria Popular Farmanutri: 4 lojas em Montes Claros. Veja o estoque de cada loja.",
    "Oferta válida enquanto durar o estoque, nas lojas Farmanutri de Montes Claros."
   ],
   "caminho1": "promocao",
-  "caminho2": "nutren"
+  "caminho2": "fralda"
  },
  "palavras_chave": [
-  "nutren senior gratis"
+  "fralda descartavel huggies natural care mega rn",
+  "fralda descartavel huggies natural",
+  "fralda descartavel huggies"
  ],
- "versao": "f22f4cf20828"
+ "versao": "57508dc8a758"
 }
