@@ -1,5 +1,5 @@
 {
-    "atualizado": "2026-12-08T17:22:26-03:00",
+    "atualizado": "2026-12-08T18:00:17-03:00",
     "encartes": [
         {
             "id": "4tqpcg",
@@ -30,6 +30,50 @@
             "oferta": false,
             "imagens": [
                 "encartes/b4magu-1-132804481c.jpg"
+            ],
+            "ate": "2026-12-15"
+        },
+        {
+            "id": "f52bbv",
+            "titulo": "Ofertas",
+            "oferta": false,
+            "imagens": [
+                "encartes/f52bbv-1-34ff33ecf1.jpg",
+                "encartes/f52bbv-2-d13b3b7ff4.jpg",
+                "encartes/f52bbv-3-f79d0fcdf8.jpg",
+                "encartes/f52bbv-4-bf815fbfbe.jpg",
+                "encartes/f52bbv-5-16ab7bf271.jpg",
+                "encartes/f52bbv-6-c7256e4267.jpg",
+                "encartes/f52bbv-7-9127906732.jpg",
+                "encartes/f52bbv-8-28baf6112c.jpg",
+                "encartes/f52bbv-9-418b2e46ec.jpg",
+                "encartes/f52bbv-10-1f9d3d784e.jpg",
+                "encartes/f52bbv-11-82cfc624bf.jpg",
+                "encartes/f52bbv-12-43b962bafb.jpg",
+                "encartes/f52bbv-13-084632d96c.jpg",
+                "encartes/f52bbv-14-a39f3d4378.jpg",
+                "encartes/f52bbv-15-70bfaf3dc9.jpg",
+                "encartes/f52bbv-16-5483966422.jpg",
+                "encartes/f52bbv-17-1f7e4da779.jpg",
+                "encartes/f52bbv-18-1451be4876.jpg",
+                "encartes/f52bbv-19-0e81ee3cf4.jpg",
+                "encartes/f52bbv-20-837bb4b7a9.jpg",
+                "encartes/f52bbv-21-4e64f7f8c8.jpg",
+                "encartes/f52bbv-22-4e5425bfad.jpg",
+                "encartes/f52bbv-23-8768a6ccf6.jpg",
+                "encartes/f52bbv-24-1ffd85785a.jpg",
+                "encartes/f52bbv-25-96f42bc9d5.jpg",
+                "encartes/f52bbv-26-7c47ce4c0c.jpg",
+                "encartes/f52bbv-27-7162c9818d.jpg"
+            ],
+            "ate": "2026-12-15"
+        },
+        {
+            "id": "9n9m68",
+            "titulo": "Ofertas",
+            "oferta": false,
+            "imagens": [
+                "encartes/9n9m68-1-a2c2629c68.jpg"
             ],
             "ate": "2026-12-15"
         }
