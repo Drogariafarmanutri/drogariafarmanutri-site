@@ -257,6 +257,12 @@
     document.querySelectorAll('[data-card="' + id + '"] .card__acao').forEach(function (el) { el.innerHTML = htmlBotao(porId[id]); });
   }
 
+  /* Responde ao toque na hora e faz o trabalho pesado logo depois (melhora o INP) */
+  function depois(fn) {
+    if (window.requestAnimationFrame) requestAnimationFrame(function () { setTimeout(fn, 0); });
+    else setTimeout(fn, 0);
+  }
+
   /* ================= filtros ================= */
   function visivel(p, loja) { return loja === "todas" || !!p.estoque[loja]; }
 
@@ -1247,8 +1253,8 @@
     if (t.closest("[data-limpar-pedido]")) { pedido = {}; salvar(CHAVE_PEDIDO, pedido); contador(); desenharPedido(); desenhar(false); return; }
     if (t.closest("[data-ver-pedido]")) { $("toast").hidden = true; desenharPedido(); abrirDialogo($("painel-pedido")); return; }
     if ((el = t.closest("[data-fechar]"))) { var d = el.closest("dialog"); if (d) d.close(); return; }
-    if ((el = t.closest("[data-cat]")) && el.tagName === "A") { e.preventDefault(); ir("lista", { cat: Number(el.getAttribute("data-cat")) }); return; }
-    if ((el = t.closest("[data-busca]"))) { e.preventDefault(); ir("lista", { q: el.getAttribute("data-busca") }); return; }
+    if ((el = t.closest("[data-cat]")) && el.tagName === "A") { e.preventDefault(); var idCat = Number(el.getAttribute("data-cat")); depois(function () { ir("lista", { cat: idCat }); }); return; }
+    if ((el = t.closest("[data-busca]"))) { e.preventDefault(); var qAtalho = el.getAttribute("data-busca"); depois(function () { ir("lista", { q: qAtalho }); }); return; }
     if ((el = t.closest("[data-ir]"))) {
       e.preventDefault();
       var destino = el.getAttribute("data-ir");
@@ -1282,8 +1288,8 @@
 
   document.addEventListener("change", function (e) {
     var t = e.target;
-    if (t.id === "ordem") { estado.ordem = t.value; estado.limite = POR_PAGINA; desenhar(false); return; }
-    if (t.id === "f-ofertas") { estado.ofertas = t.checked; estado.limite = POR_PAGINA; desenhar(false); return; }
+    if (t.id === "ordem") { estado.ordem = t.value; estado.limite = POR_PAGINA; depois(function () { desenhar(false); }); return; }
+    if (t.id === "f-ofertas") { estado.ofertas = t.checked; estado.limite = POR_PAGINA; depois(function () { desenhar(false); }); return; }
     if (t.id === "pedido-loja") { lojaPedido = t.value; desenharPedido(); return; }
     if (t.name === "f-loja") { trocarLoja(t.getAttribute("data-loja")); return; }
     if (t.hasAttribute("data-filtro-cat")) {
@@ -1312,8 +1318,12 @@
   $("form-busca").addEventListener("submit", function (e) {
     e.preventDefault();
     var q = $("q").value.trim();
-    if (q) ir("lista", { q: q }); else ir("inicio");
     $("q").blur();
+    document.body.classList.add("buscando");
+    depois(function () {
+      if (q) ir("lista", { q: q }); else ir("inicio");
+      document.body.classList.remove("buscando");
+    });
   });
   window.addEventListener("popstate", lerHash);
 
@@ -1326,7 +1336,20 @@
     dados.lojas.forEach(function (l) { lojaPorId[String(l.id)] = l; });
     dados.categorias.forEach(function (c) { c._nome = nomeCategoria(c.nome); c._qtd = 0; catPorId[c.id] = c; });
     dados.categorias.forEach(function (c) { if (c.pai && catPorId[c.pai]) (filhos[c.pai] = filhos[c.pai] || []).push(c); });
-    dados.produtos.forEach(function (p) {
+    prepararEmLotes(dados.produtos, prepararProduto, function () { continuarInicio(); });
+  }
+
+  // Processa a lista em pedaços e devolve a vez ao navegador entre eles (toques respondem durante a carga)
+  function prepararEmLotes(lista, fn, fim) {
+    var i = 0;
+    (function lote() {
+      var limite = Date.now() + 40;
+      while (i < lista.length && Date.now() < limite) fn(lista[i++]);
+      if (i < lista.length) setTimeout(lote, 0); else fim();
+    })();
+  }
+
+  function prepararProduto(p) {
       p.ean = p.ean || "";
       p._nome = nomeProduto(p.nome);
       p._marca = nomeMarca(p.marca || p.lab || "");
@@ -1347,7 +1370,9 @@
       var raiz = (p.cats || []).map(function (c) { return catPorId[c]; }).filter(function (c) { return c && !c.pai; })[0];
       p._icone = iconeCategoria(raiz ? raiz.nome : (p.med ? "medicamento" : ""));
       porId[String(p.id)] = p;
-    });
+  }
+
+  function continuarInicio() {
     Object.keys(filhos).forEach(function (k) { filhos[k].sort(function (a, b) { return b._qtd - a._qtd; }); });
 
     var salva = ler(CHAVE_LOJA);
