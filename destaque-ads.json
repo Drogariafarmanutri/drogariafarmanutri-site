@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-11T06:00-03:00",
+ "gerado_em": "2026-12-11T18:30-03:00",
  "dia": "2026-12-11",
  "ativo": true,
  "produto": {
@@ -11,9 +11,10 @@
   "desconto": 11,
   "lojas": [
    "Joao Alves",
+   "Maracana",
    "Sao Geraldo"
   ],
-  "estoque": 3
+  "estoque": 4
  },
  "url": "https://drogariafarmanutri.com.br/?produto=37693",
  "anuncio": {
