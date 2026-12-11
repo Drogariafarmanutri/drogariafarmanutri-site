@@ -1,5 +1,5 @@
 {
-    "atualizado": "2026-12-11T10:14:30-03:00",
+    "atualizado": "2026-12-11T11:30:16-03:00",
     "encartes": [
         {
             "id": "4tqpcg",
@@ -118,6 +118,26 @@
                 "encartes/9yxzqu-2-451789be87.jpg"
             ],
             "ate": "2026-12-18"
+        },
+        {
+            "id": "tkps3c",
+            "titulo": "Ofertas",
+            "oferta": false,
+            "imagens": [
+                "encartes/tkps3c-1-3de407de80.jpg",
+                "encartes/tkps3c-2-dcba54b31f.jpg",
+                "encartes/tkps3c-3-5b7b633864.jpg",
+                "encartes/tkps3c-4-5b7b633864.jpg",
+                "encartes/tkps3c-5-2a86161355.jpg",
+                "encartes/tkps3c-6-1857d04b07.jpg",
+                "encartes/tkps3c-7-eaa9da5e5d.jpg",
+                "encartes/tkps3c-8-eaa9da5e5d.jpg",
+                "encartes/tkps3c-9-d67f4f276a.jpg",
+                "encartes/tkps3c-10-d67f4f276a.jpg",
+                "encartes/tkps3c-11-2159536d37.jpg",
+                "encartes/tkps3c-12-df0b580c57.jpg"
+            ],
+            "ate": "2026-12-31"
         }
     ]
 }
