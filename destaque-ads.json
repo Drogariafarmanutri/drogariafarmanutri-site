@@ -1,28 +1,28 @@
 {
- "gerado_em": "2026-12-12T06:00-03:00",
- "dia": "2026-12-12",
+ "gerado_em": "2026-12-13T06:00-03:00",
+ "dia": "2026-12-13",
  "ativo": true,
  "produto": {
-  "id": 37693,
-  "nome": "Óleo Extraordinario Elseve Uso Universal",
-  "preco": 52.61,
-  "promo_min": 46.99,
-  "promo_max": 46.99,
-  "desconto": 11,
+  "id": 50405,
+  "nome": "Fralda Descartável Personal Baby Mega",
+  "preco": 42.43,
+  "promo_min": 36.49,
+  "promo_max": 36.49,
+  "desconto": 14,
   "lojas": [
    "Joao Alves",
    "Maracana",
+   "Interlagos",
    "Sao Geraldo"
   ],
-  "estoque": 4
+  "estoque": 39
  },
- "url": "https://drogariafarmanutri.com.br/?produto=37693",
+ "url": "https://drogariafarmanutri.com.br/?produto=50405",
  "anuncio": {
   "titulos": [
-   "Óleo Extraordinario Elseve Uso",
-   "Óleo Extraordinario Elseve",
-   "Por R$ 46,99",
-   "11% de desconto",
+   "Fralda Descartável Personal",
+   "Por R$ 36,49",
+   "14% de desconto",
    "Promoção da semana",
    "Farmanutri Montes Claros",
    "Peça pelo WhatsApp",
@@ -31,18 +31,18 @@
    "4 lojas em Montes Claros"
   ],
   "descricoes": [
-   "Óleo Extraordinario Elseve Uso Universal de R$ 52,61 por R$ 46,99. Promoção da semana.",
+   "Fralda Descartável Personal Baby Mega de R$ 42,43 por R$ 36,49. Promoção da semana.",
    "Monte o pedido no site, envie pelo WhatsApp e retire na loja mais perto de você.",
    "Drogaria Popular Farmanutri: 4 lojas em Montes Claros. Veja o estoque de cada loja.",
    "Oferta válida enquanto durar o estoque, nas lojas Farmanutri de Montes Claros."
   ],
   "caminho1": "promocao",
-  "caminho2": "oleo"
+  "caminho2": "fralda"
  },
  "palavras_chave": [
-  "oleo extraordinario elseve uso universal",
-  "oleo extraordinario elseve uso",
-  "oleo extraordinario elseve"
+  "fralda descartavel personal baby mega",
+  "fralda descartavel personal baby",
+  "fralda descartavel personal"
  ],
- "versao": "6bdfe45cf570"
+ "versao": "fe2bf237c1b6"
 }

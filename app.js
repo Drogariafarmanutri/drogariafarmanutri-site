@@ -389,6 +389,17 @@
     $("faixa-whats").textContent = tel;
     $("rodape-whats").textContent = tel;
     $("rodape-horario").textContent = CFG.horario || "";
+    var txtRod = document.querySelector(".rodape__texto");
+    if (txtRod && cfgSlogan() && !document.getElementById("rodape-slogan")) {
+      var sl = document.createElement("p"); sl.id = "rodape-slogan"; sl.className = "rodape__slogan"; sl.textContent = cfgSlogan();
+      txtRod.parentNode.insertBefore(sl, txtRod);
+    }
+    if (cfgAvaliacao() && !document.getElementById("rodape-avalie")) {
+      var hor = $("rodape-horario");
+      var av = document.createElement("p"); av.id = "rodape-avalie";
+      av.innerHTML = '<a href="' + esc(cfgAvaliacao()) + '" target="_blank" rel="noopener">Avalie a Farmanutri no Google</a>';
+      hor.parentNode.insertBefore(av, hor.nextSibling);
+    }
     $("rodape-lojas").innerHTML = dados.lojas.map(function (l) {
       var t = telefone(l.telefone);
       var lic = (CFG.licenca_sanitaria || {})[l.id];
@@ -835,6 +846,52 @@
     abrirDialogo($("cortina"));
   }
 
+  /* ================= Farmacia em casa, avaliacao no Google e lojas (pagina inicial) ================= */
+  // Valores padrao da pagina inicial (podem ser trocados no config.js com slogan, avaliacao_google e kit_casa; vazio = esconde)
+  var SLOGAN_PADRAO = "Saúde com preço popular.";
+  var AVALIACAO_PADRAO = "https://g.page/r/CWROKvc7Z9rPEBM/review";
+  var KIT_CASA_PADRAO = ["curativo", "algodão", "gaze", "atadura", "esparadrapo", "micropore", "soro fisiológico", "álcool", "água oxigenada", "termômetro", "cotonete"];
+  function cfgSlogan() { return CFG.slogan === undefined ? SLOGAN_PADRAO : CFG.slogan; }
+  function cfgAvaliacao() { return CFG.avaliacao_google === undefined ? AVALIACAO_PADRAO : CFG.avaliacao_google; }
+  function cfgKitCasa() { return CFG.kit_casa === undefined ? KIT_CASA_PADRAO : CFG.kit_casa; }
+
+  function kitCasa() {
+    var termos = cfgKitCasa() || [];
+    var vistos = {}, itens = [];
+    termos.forEach(function (t) {
+      buscar(t, estado.loja).filter(function (p) { return !p.med && !p.rx && !p.consulta && !vistos[p.id]; })
+        .sort(function (x, y) { return (y.img ? 1 : 0) - (x.img ? 1 : 0); }).slice(0, 2)
+        .forEach(function (p) { vistos[p.id] = 1; itens.push(p); });
+    });
+    return itens.slice(0, 20);
+  }
+
+  function linkComoChegar(l) {
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([l.endereco, l.bairro, l.cidade].filter(Boolean).join(", "));
+  }
+
+  function secaoAvaliacao() {
+    if (!cfgAvaliacao()) return "";
+    return '<section class="secao"><div class="avalia"><div class="avalia__estrelas" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>' +
+      '<div class="avalia__txt"><h2>Quem compra, recomenda</h2><p>Foi bem atendido na Farmanutri? Conte para outros moradores de Montes Claros. Leva menos de um minuto.</p></div>' +
+      '<a class="botao botao--marca avalia__botao" href="' + esc(cfgAvaliacao()) + '" target="_blank" rel="noopener">Avaliar no Google</a></div></section>';
+  }
+
+  function secaoLojas() {
+    if (!dados.lojas.length) return "";
+    return '<section class="secao" id="nossas-lojas"><div class="secao__topo"><h2>Nossas lojas</h2></div>' +
+      (cfgSlogan() ? '<p class="secao__sub">' + esc(cfgSlogan()) + '</p>' : "") +
+      '<ul class="lojas-home">' + dados.lojas.map(function (l) {
+        var t = telefone(l.telefone);
+        return '<li class="loja-home"><h3>' + esc(nomeLoja(l.id)) + '</h3>' +
+          '<p>' + esc(l.endereco) + '<br>' + esc(l.bairro) + ', ' + esc(l.cidade) + (t ? '<br>Telefone ' + esc(t) : "") + '</p>' +
+          '<div class="loja-home__acoes">' +
+          '<a class="botao botao--contorno" href="' + esc(linkComoChegar(l)) + '" target="_blank" rel="noopener">Como chegar</a>' +
+          '<a class="botao botao--marca" href="' + esc(linkWhats(String(l.id), "Olá! Vim pelo site da Farmanutri.")) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+          '</div></li>';
+      }).join("") + '</ul></section>';
+  }
+
   function telaInicio() {
     var destaques = (CFG.destaques || []).filter(noPeriodo).map(function (o) {
       return o.imagem ? slideImagem(o) : slideProduto(o);
@@ -923,6 +980,10 @@
       if (itens.length) html += faixaProdutos(c._nome, itens, "#cat-" + c.id, 'data-cat="' + c.id + '"');
     });
 
+    var kit = kitCasa();
+    if (kit.length >= 6) html += faixaProdutos("Farmácia em casa", kit, "", "");
+    html += secaoAvaliacao() + secaoLojas();
+
     html += '<section class="secao" id="como-funciona"><div class="secao__topo"><h2>Como pedir pelo site</h2></div><ol class="passos">' +
       '<li class="passo"><strong>Escolha os produtos</strong><span>Busque pelo nome ou navegue pelas categorias e toque em Adicionar.</span></li>' +
       '<li class="passo"><strong>Envie pelo WhatsApp</strong><span>Em Meu pedido, escolha a loja e toque em Enviar pedido. A mensagem já vai pronta.</span></li>' +
@@ -950,7 +1011,7 @@
   function faixaProdutos(titulo, itens, href, attr) {
     var id = "f" + Math.random().toString(36).slice(2, 8);
     return '<section class="secao"><div class="secao__topo"><h2>' + esc(titulo) + '</h2>' +
-      '<a class="ver-todos" href="' + href + '" ' + attr + '>Ver todos</a></div>' +
+      (href ? '<a class="ver-todos" href="' + href + '" ' + attr + '>Ver todos</a>' : "") + '</div>' +
       '<div class="faixa-prod"><button class="seta seta--esq" type="button" data-rolar="' + id + '" data-dir="-1" aria-label="Voltar" disabled>' + icone("setaE", ' width="20" height="20"') + '</button>' +
       '<div class="trilho" id="' + id + '">' + itens.map(card).join("") + '</div>' +
       '<button class="seta seta--dir" type="button" data-rolar="' + id + '" data-dir="1" aria-label="Avançar">' + icone("seta", ' width="20" height="20"') + '</button></div></section>';

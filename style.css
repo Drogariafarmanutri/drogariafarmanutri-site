@@ -538,3 +538,26 @@ dialog::backdrop { background: rgba(38, 20, 18, .5); }
 /* Busca: resposta visual imediata enquanto a lista e montada */
 body.buscando { cursor: progress; }
 body.buscando #form-busca { opacity: .6; }
+
+
+/* ===== Avaliacao no Google, lojas na pagina inicial, slogan ===== */
+.secao__sub { margin: -6px 0 14px; color: var(--apagado); font-size: 16px; }
+.avalia { display: flex; align-items: center; gap: 20px; background: var(--branco); border: 2px solid var(--etiqueta); border-radius: var(--raio); padding: 20px 24px; }
+.avalia__estrelas { flex: none; color: var(--etiqueta-escura); font-size: 30px; letter-spacing: 2px; line-height: 1; }
+.avalia__txt { flex: 1; min-width: 0; }
+.avalia__txt h2 { font: 800 clamp(20px, 2.6vw, 26px)/1.1 var(--f-titulo); font-stretch: 88%; margin: 0 0 4px; }
+.avalia__txt p { margin: 0; color: var(--apagado); font-size: 15px; }
+.avalia__botao { flex: none; }
+.lojas-home { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.loja-home { background: var(--branco); border-radius: var(--raio); padding: 16px 18px; display: flex; flex-direction: column; }
+.loja-home h3 { font: 800 19px/1.15 var(--f-titulo); font-stretch: 88%; margin: 0 0 6px; }
+.loja-home p { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: var(--apagado); flex: 1; }
+.loja-home__acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.loja-home__acoes .botao { flex: 1 1 auto; min-height: 42px; font-size: 14px; padding: 8px 12px; text-align: center; }
+.rodape__slogan { font: 800 18px/1.25 var(--f-titulo); font-stretch: 88%; margin: 10px 0 6px; color: var(--etiqueta); }
+@media (max-width: 900px) { .lojas-home { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .avalia { flex-direction: column; text-align: center; align-items: stretch; gap: 12px; }
+  .avalia__estrelas { align-self: center; }
+  .lojas-home { grid-template-columns: 1fr; }
+}
