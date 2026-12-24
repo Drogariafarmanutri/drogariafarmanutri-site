@@ -335,6 +335,7 @@
     if (dados.produtos.some(function (p) { return p.leve; })) {
       especiais += '<li><a class="menu__ofertas" href="#leve-mais" data-ir="leve">Leve mais</a></li>';
     }
+    if (cfgJogos()) especiais += '<li><a class="menu__ofertas menu__jogos" href="jogos/">Jogos</a></li>';
     // Ordem: Medicamentos, Ofertas, Leve mais e depois as demais categorias
     var temMed = barra.length && barra[0]._nome.toLowerCase() === "medicamentos";
     var html = temMed ? itens[0] + especiais + itens.slice(1).join("") : especiais + itens.join("");
@@ -393,6 +394,11 @@
     if (txtRod && cfgSlogan() && !document.getElementById("rodape-slogan")) {
       var sl = document.createElement("p"); sl.id = "rodape-slogan"; sl.className = "rodape__slogan"; sl.textContent = cfgSlogan();
       txtRod.parentNode.insertBefore(sl, txtRod);
+    }
+    if (cfgJogos() && !document.getElementById("rodape-jogos")) {
+      var hj = $("rodape-horario"), jg = document.createElement("p"); jg.id = "rodape-jogos";
+      jg.innerHTML = '<a href="jogos/">Cantinho das crianças: jogos</a>';
+      hj.parentNode.insertBefore(jg, hj.nextSibling);
     }
     if (cfgAvaliacao() && !document.getElementById("rodape-avalie")) {
       var hor = $("rodape-horario");
@@ -595,6 +601,296 @@
     return faixaProdutos("Ofertas Natalinas: mais vendidos com desconto" + (estado.loja !== "todas" ? " no " + nomeLoja(estado.loja) : ""),
       lista, "#ofertas", 'data-ir="ofertas"').replace('<section class="secao">', '<section class="secao secao--natal" id="natal">');
   }
+  /* ================= Verao e cuidados com o sol ================= */
+  // Entra sozinho em 03/01/2027 (logo depois do Ano Novo) e vai ate 28/02/2027. Para mudar ou desligar, no config.js:
+  //   verao: { de: "2027-01-03", ate: "2027-02-28", titulo: "Verão com cuidado", termos: ["protetor solar", "repelente"] }   ou   verao: null
+  // Vitrine: produtos sem receita e sem medicamento (RDC 96/2008), pelos termos abaixo.
+  var VERAO_PADRAO = {
+    de: "2027-01-03", ate: "2027-02-28", titulo: "Verão com cuidado",
+    termos: ["protetor solar", "fps", "bronzeador", "repelente", "protetor labial", "hidratante corporal", "hidratante labial", "isotônico"]
+  };
+  function veraoConf() {
+    var c = CFG.verao === undefined ? VERAO_PADRAO : CFG.verao;
+    return c && noPeriodo(c) ? c : null;
+  }
+  function veraoProdutos() {
+    var c = veraoConf();
+    if (!c) return [];
+    var termos = c.termos || VERAO_PADRAO.termos, vistos = {}, itens = [];
+    termos.forEach(function (t) {
+      buscar(t, estado.loja).filter(function (p) { return !p.med && !p.rx && !p.consulta && !vistos[p.id]; })
+        .sort(function (x, y) { return (y.img ? 1 : 0) - (x.img ? 1 : 0) || (promoDe(y) ? 1 : 0) - (promoDe(x) ? 1 : 0); }).slice(0, 3)
+        .forEach(function (p) { vistos[p.id] = 1; itens.push(p); });
+    });
+    return itens.slice(0, 24);
+  }
+  var VR_CSS = [
+    "html.verao{--vr-sol:#FFB703;--vr-sol2:#F77F00;--vr-mar:#0077B6;--vr-mar2:#023E8A;--vr-mar3:#0096C7;--vr-areia:#FFF3D6;--vr-coral:#FF6B4A}",
+    "html.verao body{background-color:#FFF9EC}",
+    "html.verao .faixa{background:var(--vr-mar2);color:#FFF3D6}",
+    "html.verao .faixa a{color:var(--vr-sol)}",
+    "html.verao .cab{border-bottom:4px solid var(--vr-sol)}",
+    "html.verao .busca{border-color:var(--vr-mar)}",
+    "html.verao .busca__btn{background:var(--vr-mar)}",
+    "html.verao .busca__btn:hover{background:var(--vr-mar2)}",
+    "html.verao .menu{background:var(--vr-mar);box-shadow:inset 0 -4px 0 var(--vr-sol)}",
+    "html.verao .menu__todas{background:var(--vr-sol);color:#2B1500}",
+    "html.verao .menu__lista a:hover,html.verao .menu__lista a[aria-current='page'],html.verao .menu__mais>button:hover,html.verao .menu__mais>button[aria-expanded='true']{background:var(--vr-mar2)}",
+    "html.verao .menu__lista .menu__ofertas{color:#FFE08A}",
+    "html.verao .aviso--verao{background:linear-gradient(90deg,#FFB703,#FF9F1C,#FFB703);color:#2B1500}",
+    "html.verao .aviso--verao strong{color:#7A2E00;text-decoration:underline}",
+    "html.verao .banner--verao{position:relative;overflow:hidden;color:#fff;background:linear-gradient(165deg,#0096C7 0,#0077B6 48%,#023E8A 100%);box-shadow:inset 0 0 0 4px var(--vr-sol)}",
+    "html.verao .banner--verao>div{position:relative;z-index:2}",
+    "html.verao .banner--verao h2{font-size:clamp(36px,6vw,66px);line-height:1.02;letter-spacing:-.01em;max-width:12ch;color:#fff;text-shadow:0 3px 0 rgba(2,62,138,.55),0 8px 22px rgba(0,0,0,.25)}",
+    "html.verao .banner--verao h2 em{font-style:normal;color:#FFD166}",
+    "html.verao .banner--verao p strong{color:#FFE08A}",
+    "html.verao .vr__sel{display:inline-block;margin:0 0 14px;padding:6px 14px;border-radius:999px;background:var(--vr-sol);color:#2B1500;font:800 13px/1.2 var(--f-titulo);letter-spacing:.14em;text-transform:uppercase}",
+    "html.verao .banner--verao .banner__arte{background:none;border-radius:0;width:clamp(150px,25vw,270px);aspect-ratio:1;position:relative;z-index:2}",
+    "html.verao .banner--verao .banner__arte svg{width:100%;height:100%;filter:drop-shadow(0 10px 18px rgba(2,62,138,.4))}",
+    "html.verao .vr__raios{transform-origin:100px 100px;animation:vrGira 40s linear infinite}",
+    "html.verao .vr__sol{transform-origin:100px 100px;animation:vrPulsa 5s ease-in-out infinite}",
+    "html.verao .botao--verao{background:var(--vr-sol);color:#2B1500;border-color:var(--vr-sol)}",
+    "html.verao .botao--verao:hover{background:#fff}",
+    "html.verao .vr__ondas{position:absolute;left:0;right:0;bottom:0;height:46px;z-index:1;pointer-events:none;overflow:hidden}",
+    "html.verao .vr__ondas svg{position:absolute;left:0;bottom:0;width:200%;max-width:none;height:100%;animation:vrOnda 14s linear infinite}",
+    "html.verao .vr__ondas svg+svg{opacity:.55;height:78%;animation-duration:22s;animation-direction:reverse}",
+    "@keyframes vrGira{to{transform:rotate(360deg)}}",
+    "@keyframes vrPulsa{50%{transform:scale(1.04)}}",
+    "@keyframes vrOnda{to{transform:translateX(-50%)}}",
+    "html.verao .banners__trilho{box-shadow:0 0 0 3px var(--vr-sol)}",
+    "html.verao .banners__pontos button[aria-current='true']{background:var(--vr-mar)}",
+    "html.verao .secao--verao{background:linear-gradient(170deg,#FFF3D6 0,#FFE2A8 100%);border-radius:var(--raio);padding:18px 16px 20px;box-shadow:inset 0 0 0 3px var(--vr-sol)}",
+    "html.verao .secao--verao .secao__topo h2{color:#7A2E00}",
+    "html.verao .secao--verao .secao__topo h2::before{content:'\\2600\\FE0E ';color:var(--vr-sol2)}",
+    "html.verao .secao--verao .ver-todos{color:var(--vr-mar2)}",
+    "html.verao .beneficio{box-shadow:inset 0 -3px 0 var(--vr-sol)}",
+    "html.verao .beneficio svg{color:var(--vr-mar)}",
+    "html.verao .rodape{background:var(--vr-mar2);box-shadow:inset 0 4px 0 var(--vr-sol)}",
+    "html.verao .card.an-oculto{opacity:0;transform:translateY(26px) scale(.96)}",
+    "html.verao .card.an-oculto.an-visto{opacity:1;transform:none;transition:opacity .55s ease-out,transform .55s cubic-bezier(.2,.8,.25,1.1);transition-delay:calc(var(--an-i,0)*70ms)}",
+    "@media (prefers-reduced-motion:reduce){html.verao .vr__raios,html.verao .vr__sol,html.verao .vr__ondas svg{animation:none}}"
+  ].join("");
+  function veraoTema() {
+    var c = veraoConf();
+    if (!c || document.getElementById("vr-css")) return;
+    document.documentElement.classList.add("verao");
+    var st = document.createElement("style");
+    st.id = "vr-css"; st.textContent = VR_CSS;
+    document.head.appendChild(st);
+    var cor = document.querySelector('meta[name="theme-color"]');
+    if (cor) cor.setAttribute("content", "#0077B6");
+    anRevelar();
+  }
+  function vrSol() {
+    var raios = "", i, a;
+    for (i = 0; i < 16; i++) {
+      a = i * Math.PI / 8;
+      raios += '<line x1="' + (100 + 62 * Math.cos(a)).toFixed(1) + '" y1="' + (100 + 62 * Math.sin(a)).toFixed(1) + '" x2="' + (100 + (i % 2 ? 80 : 94) * Math.cos(a)).toFixed(1) + '" y2="' + (100 + (i % 2 ? 80 : 94) * Math.sin(a)).toFixed(1) + '"/>';
+    }
+    return '<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="vrSolG" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FFE08A"/><stop offset=".6" stop-color="#FFB703"/><stop offset="1" stop-color="#F77F00"/></radialGradient></defs>' +
+      '<g class="vr__raios" stroke="#FFD166" stroke-width="7" stroke-linecap="round">' + raios + '</g>' +
+      '<circle class="vr__sol" cx="100" cy="100" r="50" fill="url(#vrSolG)"/>' +
+      '<path d="M78 98q6-8 12 0M110 98q6-8 12 0M84 112q16 14 32 0" fill="none" stroke="#B45309" stroke-width="4" stroke-linecap="round"/></svg>';
+  }
+  function vrOndas() {
+    var onda = function (cor) {
+      return '<svg viewBox="0 0 2400 46" preserveAspectRatio="none"><path fill="' + cor + '" d="M0 24 c100 0 100-16 200-16 s100 16 200 16 c100 0 100-16 200-16 s100 16 200 16 c100 0 100-16 200-16 s100 16 200 16 c100 0 100-16 200-16 s100 16 200 16 c100 0 100-16 200-16 s100 16 200 16 c100 0 100-16 200-16 s100 16 200 16V46H0z"/></svg>';
+    };
+    return '<span class="vr__ondas" aria-hidden="true">' + onda("#90E0EF") + onda("#FFF9EC") + '</span>';
+  }
+  function slideVerao() {
+    var c = veraoConf();
+    if (!c) return "";
+    return '<section class="banner banner--verao" aria-roledescription="banner">' + vrOndas() + '<div>' +
+      '<p class="vr__sel">Sol, mar e proteção</p>' +
+      '<h2>Verão<br><em>com cuidado</em></h2>' +
+      '<p>Protetor solar, repelente e hidratação para aproveitar o sol com tranquilidade. Em dúvida sobre o uso? <strong>Fale com a nossa farmacêutica.</strong></p>' +
+      '<a class="botao botao--verao" href="#busca" data-busca="protetor solar">Ver protetores solares</a></div>' +
+      '<div class="banner__arte" aria-hidden="true">' + vrSol() + '</div></section>';
+  }
+  function secaoVerao(lista) {
+    if (!veraoConf() || lista.length < 4) return "";
+    return faixaProdutos((veraoConf().titulo || "Verão com cuidado") + ": sol, mosquitos e pele hidratada", lista, "#busca", 'data-busca="protetor solar"')
+      .replace('<section class="secao">', '<section class="secao secao--verao" id="verao">');
+  }
+
+  /* ================= Ano Novo ================= */
+  // Periodo padrao abaixo (26/12 a 02/01). Para mudar ou desligar, no config.js:
+  //   ano_novo: { de: "2026-12-26", ate: "2027-01-02", titulo: "Ofertas de Ano Novo", confete: true }   ou   ano_novo: null
+  // O visual fica aqui mesmo (AN_CSS) e so e ligado no periodo. Os produtos da vitrine sao os mesmos da Black Friday e do Natal:
+  // curva A em promocao, sem medicamento.
+  var ANO_NOVO_PADRAO = { de: "2026-12-26", ate: "2027-01-02", titulo: "Ofertas de Ano Novo", confete: true };
+  function anoNovoConf() {
+    var c = CFG.ano_novo === undefined ? ANO_NOVO_PADRAO : CFG.ano_novo;
+    return c && noPeriodo(c) ? c : null;
+  }
+  function anoDoNovo(c) { return String((c && c.ate) || hojeISO()).slice(0, 4); }
+  var AN_CSS = [
+    "html.anonovo{--an-azul:#0B1F4B;--an-azul2:#050E2A;--an-azul3:#143072;--an-ouro:#E9C46A;--an-ouro2:#B8862B;--an-champ:#F7EBCB;--f-ano:'Playfair Display',Georgia,'Times New Roman',serif}",
+    "html.anonovo body{background-color:#F6F1E7;background-image:radial-gradient(circle at 20px 20px,rgba(184,134,43,.10) 2px,transparent 2.5px),radial-gradient(circle at 70px 60px,rgba(11,31,75,.07) 2px,transparent 2.5px);background-size:100px 90px}",
+    "html.anonovo .faixa{background:var(--an-azul2);color:var(--an-champ)}",
+    "html.anonovo .faixa a{color:var(--an-ouro)}",
+    "html.anonovo .faixa__in::before{content:'\\2726  ';color:var(--an-ouro)}",
+    "html.anonovo .faixa__in::after{content:'  \\2726';color:var(--an-ouro)}",
+    "html.anonovo .cab{border-bottom:3px solid var(--an-ouro)}",
+    "html.anonovo .festao-an{position:absolute;left:0;right:0;top:100%;height:28px;pointer-events:none;z-index:2;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='28' viewBox='0 0 160 28'%3E%3Cpath d='M0 2 Q40 18 80 2 Q120 18 160 2' fill='none' stroke='%23C9962E' stroke-width='3' stroke-linecap='round'/%3E%3Cpolygon points='40.0,7.0 41.7,11.6 46.7,11.8 42.8,14.9 44.1,19.7 40.0,16.9 35.9,19.7 37.2,14.9 33.3,11.8 38.3,11.6' fill='%23E9C46A'/%3E%3Cpolygon points='120.0,7.0 121.7,11.6 126.7,11.8 122.8,14.9 124.1,19.7 120.0,16.9 115.9,19.7 117.2,14.9 113.3,11.8 118.3,11.6' fill='%23E9C46A'/%3E%3Ccircle cx='20' cy='8' r='3' fill='%23E85D9A'/%3E%3Ccircle cx='60' cy='8' r='3' fill='%234CC9F0'/%3E%3Ccircle cx='100' cy='8' r='3' fill='%23E85D9A'/%3E%3Ccircle cx='140' cy='8' r='3' fill='%234CC9F0'/%3E%3C/svg%3E\") repeat-x 0 0/160px 28px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}",
+    "html.anonovo .busca{border-color:var(--an-azul)}",
+    "html.anonovo .busca__btn{background:var(--an-azul)}",
+    "html.anonovo .busca__btn:hover{background:var(--an-azul2)}",
+    "html.anonovo .menu{background:var(--an-azul);box-shadow:inset 0 -3px 0 var(--an-ouro);padding-top:16px}",
+    "html.anonovo .menu__todas{background:var(--an-ouro);color:#241705}",
+    "html.anonovo .menu__lista a:hover,html.anonovo .menu__lista a[aria-current='page'],html.anonovo .menu__mais>button:hover,html.anonovo .menu__mais>button[aria-expanded='true']{background:var(--an-azul3)}",
+    "html.anonovo .menu__lista .menu__ofertas{color:#FFE7A3}",
+    "html.anonovo .aviso--anonovo{background:repeating-linear-gradient(135deg,var(--an-azul) 0 22px,#0A1A40 22px 44px);color:#fff;box-shadow:inset 0 -2px 0 var(--an-ouro),inset 0 2px 0 var(--an-ouro)}",
+    "html.anonovo .aviso__item.aviso--anonovo{background:none;box-shadow:none}",
+    "html.anonovo .aviso--anonovo strong{color:var(--an-ouro)}",
+    "html.anonovo .banner--anonovo{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.9) 0 1.5px,transparent 2px),radial-gradient(circle at 36% 80%,rgba(255,255,255,.7) 0 1.5px,transparent 2px),radial-gradient(circle at 60% 24%,rgba(255,255,255,.8) 0 1.2px,transparent 1.8px),radial-gradient(circle at 78% 86%,rgba(255,255,255,.6) 0 1.5px,transparent 2px),radial-gradient(120% 140% at 80% 30%,#1B3E96 0,var(--an-azul) 42%,var(--an-azul2) 100%);box-shadow:inset 0 0 0 4px var(--an-ouro)}",
+    "html.anonovo .banner--anonovo>div{position:relative;z-index:2}",
+    "html.anonovo .banner--anonovo h2{font:italic 800 clamp(38px,6.4vw,72px)/1 var(--f-ano);letter-spacing:0;max-width:none;background:linear-gradient(100deg,#C9962E 0%,#F6E08F 22%,#FFFBE6 30%,#E9C46A 40%,#B8862B 60%,#F6E08F 80%,#E9C46A 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #7A4E0E) drop-shadow(0 6px 14px rgba(0,0,0,.45));animation:anOuro 4.5s linear infinite}",
+    "html.anonovo .banner--anonovo p strong{color:#FFE7A3}",
+    "html.anonovo .an__sel{display:inline-block;margin:0 0 14px;padding:6px 14px;border-radius:999px;background:var(--an-ouro);color:#241705;box-shadow:0 0 0 2px #fff3;font:800 13px/1.2 var(--f-titulo);letter-spacing:.14em;text-transform:uppercase}",
+    "html.anonovo .banner--anonovo .banner__arte{background:none;border-radius:0;width:clamp(130px,23vw,250px);aspect-ratio:1;position:relative;z-index:2}",
+    "html.anonovo .banner--anonovo .banner__arte svg{width:100%;height:100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}",
+    "html.anonovo .an__brilho{transform-origin:50% 50%;animation:anGira 14s linear infinite}",
+    "html.anonovo .botao--anonovo{background:var(--an-ouro);color:#241705;border-color:var(--an-ouro)}",
+    "html.anonovo .botao--anonovo:hover{background:#fff}",
+    "html.anonovo .an__fogos{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}",
+    "html.anonovo .an__fogos svg{width:100%;height:100%}",
+    "html.anonovo .an__fogos .fogo{transform-box:fill-box;transform-origin:center;animation:anFogo 3.6s ease-out infinite;opacity:0}",
+    "html.anonovo .an__fogos .fogo:nth-child(2){animation-delay:1.2s}",
+    "html.anonovo .an__fogos .fogo:nth-child(3){animation-delay:2.3s}",
+    "html.anonovo .an__fogos .fogo:nth-child(4){animation-delay:.6s}",
+    "@keyframes anFogo{0%{opacity:0;transform:scale(.15)}12%{opacity:1}55%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}",
+    "@keyframes anGira{to{transform:rotate(360deg)}}",
+    "@keyframes anOuro{0%{background-position:100% 0}100%{background-position:-150% 0}}",
+    "html.anonovo .banners__trilho{box-shadow:0 0 0 3px var(--an-ouro)}",
+    "html.anonovo .banners__pontos button[aria-current='true']{background:var(--an-azul)}",
+    "html.anonovo .secao--anonovo{background:radial-gradient(circle at 10% 20%,rgba(255,255,255,.18) 0 1.5px,transparent 2px),radial-gradient(circle at 60% 80%,rgba(255,255,255,.14) 0 1.5px,transparent 2px),radial-gradient(circle at 85% 30%,rgba(255,255,255,.16) 0 1.2px,transparent 1.8px),linear-gradient(160deg,var(--an-azul3) 0,var(--an-azul2) 100%);background-size:140px 120px,180px 140px,120px 110px,auto;border-radius:var(--raio);padding:18px 16px 20px;box-shadow:inset 0 0 0 3px var(--an-ouro)}",
+    "html.anonovo .secao--anonovo .secao__topo h2{color:var(--an-ouro);font-family:var(--f-ano);font-style:italic;font-weight:800}",
+    "html.anonovo .secao--anonovo .secao__topo h2::before{content:'\\2726 '}",
+    "html.anonovo .secao--anonovo .ver-todos{color:#fff}",
+    "html.anonovo .secao:not(.secao--anonovo)>.secao__topo h2::before{content:'\\2726';color:var(--an-ouro2);margin-right:8px;font-size:.8em;vertical-align:.08em}",
+    "html.anonovo .beneficio{box-shadow:inset 0 -3px 0 var(--an-ouro)}",
+    "html.anonovo .beneficio svg{color:var(--an-azul)}",
+    "html.anonovo .rodape{background:var(--an-azul2);box-shadow:inset 0 4px 0 var(--an-ouro)}",
+    "html.anonovo .confete{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}",
+    "html.anonovo .confete i{position:absolute;top:-16px;border-radius:2px;animation:anConfete linear infinite}",
+    "@keyframes anConfete{0%{transform:translate3d(0,-16px,0) rotate(0)}50%{transform:translate3d(24px,50vh,0) rotate(280deg)}100%{transform:translate3d(-10px,104vh,0) rotate(600deg)}}",
+    "html.anonovo .card.an-oculto{opacity:0;transform:translateY(26px) scale(.96)}",
+    "html.anonovo .card.an-oculto.an-visto{opacity:1;transform:none;transition:opacity .55s ease-out,transform .55s cubic-bezier(.2,.8,.25,1.1);transition-delay:calc(var(--an-i,0)*70ms)}",
+    "@media (prefers-reduced-motion:reduce){html.anonovo .confete{display:none}html.anonovo .banner--anonovo h2{animation:none}html.anonovo .an__brilho,html.anonovo .an__fogos .fogo{animation:none}html.anonovo .an__fogos .fogo{opacity:.7}}",
+    "@media (max-width:700px){html.anonovo .an__fogos{opacity:.35}html.anonovo .festao-an{height:20px;background-size:124px 20px}html.anonovo .menu{padding-top:10px}html.anonovo .faixa__in::before,html.anonovo .faixa__in::after{content:none}}"
+  ].join("");
+  // Cards entram suavemente ao rolar (so no tema de Ano Novo; some com "reduzir movimento")
+  function anRevelar() {
+    if (!window.IntersectionObserver || !document.body) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        e.target.classList.add("an-visto");
+        setTimeout(function () { e.target.classList.remove("an-oculto", "an-visto"); }, 1400);
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    function varrer() {
+      var cards = document.querySelectorAll(".card:not([data-an])");
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].setAttribute("data-an", "1");
+        cards[i].style.setProperty("--an-i", String(Math.min(i % 8, 6)));
+        cards[i].classList.add("an-oculto");
+        io.observe(cards[i]);
+      }
+    }
+    varrer();
+    new MutationObserver(varrer).observe(document.body, { childList: true, subtree: true });
+  }
+  function anoNovoTema() {
+    var c = anoNovoConf();
+    if (!c || document.getElementById("an-css")) return;
+    document.documentElement.classList.add("anonovo");
+    var st = document.createElement("style");
+    st.id = "an-css"; st.textContent = AN_CSS;
+    document.head.appendChild(st);
+    var fn = document.createElement("link");
+    fn.rel = "stylesheet"; fn.href = "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;1,800&display=swap";
+    document.head.appendChild(fn);
+    var cor = document.querySelector('meta[name="theme-color"]');
+    if (cor) cor.setAttribute("content", "#0B1F4B");
+    anRevelar();
+    var cab = document.querySelector(".cab");
+    if (cab && !cab.querySelector(".festao-an")) {
+      var f = document.createElement("div");
+      f.className = "festao-an"; f.setAttribute("aria-hidden", "true");
+      cab.appendChild(f);
+    }
+    // Confete caindo (leve; desliga sozinho para quem pede menos movimento)
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (c.confete !== false && !calmo && !document.querySelector(".confete")) {
+      var n = document.createElement("div"), h = "", cores = ["#E9C46A", "#F6E08F", "#FFFFFF", "#E85D9A", "#4CC9F0", "#C9962E"];
+      n.className = "confete"; n.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < 34; i++) {
+        h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;animation-duration:' + (8 + Math.random() * 10).toFixed(1) +
+          's;animation-delay:-' + (Math.random() * 18).toFixed(1) + 's;width:' + (5 + Math.random() * 5).toFixed(1) +
+          'px;height:' + (9 + Math.random() * 8).toFixed(1) + 'px;background:' + cores[i % cores.length] + ';opacity:' + (0.7 + Math.random() * 0.3).toFixed(2) + '"></i>';
+      }
+      n.innerHTML = h;
+      document.body.appendChild(n);
+    }
+  }
+  // Arte do banner: medalhao dourado com o ano
+  function anMedalhao(ano) {
+    var raios = "", i, a, x1, y1, x2, y2;
+    for (i = 0; i < 16; i++) {
+      a = i * Math.PI / 8;
+      x1 = 100 + 74 * Math.cos(a); y1 = 100 + 74 * Math.sin(a);
+      x2 = 100 + (i % 2 ? 84 : 94) * Math.cos(a); y2 = 100 + (i % 2 ? 84 : 94) * Math.sin(a);
+      raios += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>';
+    }
+    return '<svg viewBox="0 0 200 200" aria-hidden="true"><defs>' +
+      '<linearGradient id="anOuroG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E08F"/><stop offset=".5" stop-color="#E9C46A"/><stop offset="1" stop-color="#B8862B"/></linearGradient>' +
+      '<radialGradient id="anFundoG" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#27489F"/><stop offset="1" stop-color="#07143A"/></radialGradient></defs>' +
+      '<g class="an__brilho" stroke="#E9C46A" stroke-width="3" stroke-linecap="round" opacity=".9">' + raios + '</g>' +
+      '<circle cx="100" cy="100" r="68" fill="url(#anFundoG)" stroke="url(#anOuroG)" stroke-width="6"/>' +
+      '<circle cx="100" cy="100" r="58" fill="none" stroke="#E9C46A" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>' +
+      '<text x="100" y="112" text-anchor="middle" font-family="\'Playfair Display\',Georgia,serif" font-style="italic" font-weight="800" font-size="40" fill="url(#anOuroG)">' + esc(ano) + '</text>' +
+      '<path d="M100 66l2.6 6 6.4.6-4.9 4.2 1.5 6.3-5.6-3.4-5.6 3.4 1.5-6.3-4.9-4.2 6.4-.6z" fill="#FFF3C4"/>' +
+      '</svg>';
+  }
+  function anFogos() {
+    var cores = ["#E9C46A", "#E85D9A", "#4CC9F0", "#FFFFFF"], pos = [[345, 55], [430, 165], [470, 50], [575, 150]], s = "";
+    pos.forEach(function (p, k) {
+      var raios = "", i, a;
+      for (i = 0; i < 18; i++) {
+        a = i * Math.PI / 9;
+        raios += '<line x1="' + (12 * Math.cos(a)).toFixed(1) + '" y1="' + (12 * Math.sin(a)).toFixed(1) + '" x2="' + ((i % 2 ? 40 : 54) * Math.cos(a)).toFixed(1) + '" y2="' + ((i % 2 ? 40 : 54) * Math.sin(a)).toFixed(1) + '"/>' +
+          '<circle cx="' + ((i % 2 ? 46 : 62) * Math.cos(a)).toFixed(1) + '" cy="' + ((i % 2 ? 46 : 62) * Math.sin(a)).toFixed(1) + '" r="2.2"/>';
+      }
+      s += '<g transform="translate(' + p[0] + ' ' + p[1] + ') scale(.5)"><g class="fogo" stroke="' + cores[k] + '" fill="' + cores[k] + '" stroke-width="2.6" stroke-linecap="round">' + raios + '</g></g>';
+    });
+    return '<span class="an__fogos" aria-hidden="true"><svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice">' + s + '</svg></span>';
+  }
+  function slideAnoNovo(lista) {
+    var c = anoNovoConf();
+    if (!c) return "";
+    var max = 0;
+    lista.forEach(function (p) { max = Math.max(max, descontoMax(p)); });
+    var ano = anoDoNovo(c);
+    return '<section class="banner banner--anonovo" aria-roledescription="banner">' + anFogos() + '<div>' +
+      '<p class="an__sel">' + esc(c.titulo || "Ofertas de Ano Novo") + '</p>' +
+      '<h2>Feliz ' + esc(ano) + '</h2>' +
+      '<p>' + (max >= 10 ? "Comece o ano economizando: até <strong>" + max + "% OFF</strong> nos produtos mais vendidos das nossas lojas." :
+        "Comece o ano cuidando de você e de quem você ama, com preços especiais.") +
+      (c.de && c.ate ? " De " + dataCurta(c.de) + " a " + dataCurta(c.ate) + "," : "") + ' enquanto durar o estoque.</p>' +
+      '<a class="botao botao--anonovo" href="#ofertas" data-ir="ofertas">Ver as ofertas</a></div>' +
+      '<div class="banner__arte" aria-hidden="true">' + anMedalhao(ano) + '</div></section>';
+  }
+  function secaoAnoNovo(lista) {
+    if (!anoNovoConf() || !lista.length) return "";
+    return faixaProdutos("Ofertas de Ano Novo: mais vendidos com desconto" + (estado.loja !== "todas" ? " no " + nomeLoja(estado.loja) : ""),
+      lista, "#ofertas", 'data-ir="ofertas"').replace('<section class="secao">', '<section class="secao secao--anonovo" id="ano-novo">');
+  }
+
   var BF_CSS = [
     "html.bf .faixa{background:#000;color:#FFD200}",
     "html.bf .faixa a{color:#fff}",
@@ -621,7 +917,7 @@
   }
   // Curva A em promocao na loja escolhida: maior desconto primeiro, com foto antes de sem foto, ate 18
   function bfProdutos() {
-    if (!bfConf() && !natalConf()) return [];
+    if (!bfConf() && !natalConf() && !anoNovoConf()) return [];
     var lista = (dados.curva_a || []).map(function (id) { return porId[String(id)]; }).filter(function (p) {
       return p && !p.rx && !p.consulta && !p.med && visivel(p, estado.loja) && promoDe(p, estado.loja) && descontoMax(p) >= 5;
     });
@@ -764,8 +1060,10 @@
   }
 
   function montarAvisos() {
-    var bfc = bfConf(), nat = natalConf();
+    var bfc = bfConf(), nat = natalConf(), ano = anoNovoConf(), ver = veraoConf();
     var faixas = (nat ? [{ texto: (nat.titulo || "Ofertas Natalinas") + " Farmanutri: presentes e cuidados com preço especial" + (nat.ate ? " até " + dataCurta(nat.ate) : ""), botao: "Ver ofertas", link: "#ofertas", estilo: "natal" }] : [])
+      .concat(ano ? [{ texto: "Feliz " + anoDoNovo(ano) + "! " + (ano.titulo || "Ofertas de Ano Novo") + " Farmanutri nos mais vendidos" + (ano.ate ? " até " + dataCurta(ano.ate) : ""), botao: "Ver ofertas", link: "#ofertas", estilo: "anonovo" }] : [])
+      .concat(ver ? [{ texto: (ver.titulo || "Verão com cuidado") + " Farmanutri: protetor solar, repelente e hidratação", botao: "Ver produtos", link: "#busca:protetor solar", estilo: "verao" }] : [])
       .concat(bfc ?[{ texto: "Black Friday Farmanutri: ofertas nos mais vendidos" + (bfc.ate ? " até " + dataCurta(bfc.ate) : ""), botao: "Ver ofertas", link: "#ofertas", estilo: "bf" }] : [])
       .concat((CFG.faixas || []).filter(noPeriodo).filter(function (f) { return f.texto && (!f.codigo || produtoDestaque(f.codigo)); }));
     var el = $("aviso");
@@ -870,6 +1168,16 @@
     return itens.slice(0, 20);
   }
 
+  // Area de jogos infantis (pagina jogos/). Para tirar do site: no config.js, jogos: false
+  function cfgJogos() { return CFG.jogos === undefined ? true : !!CFG.jogos; }
+  function secaoJogos() {
+    if (!cfgJogos()) return "";
+    return '<section class="secao"><a class="jogos-home" href="jogos/">' +
+      '<span class="jogos-home__fig" aria-hidden="true"><i>&#129513;</i><i>&#129504;</i><i>&#127775;</i></span>' +
+      '<span class="jogos-home__txt"><strong>Cantinho das crianças</strong><span>Jogo da memória, caça-palavras, quebra-cabeça e quiz. Sem anúncios e sem cadastro.</span></span>' +
+      '<span class="jogos-home__bt">Jogar agora</span></a></section>';
+  }
+
   function linkComoChegar(l) {
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([l.endereco, l.bairro, l.cidade].filter(Boolean).join(", "));
   }
@@ -942,7 +1250,7 @@
     var tema = slideTema();
     // Ordem: Black Friday (no periodo), campanha de indicacao (sempre), destaques manuais, 1a oferta do dia, tema do dia,
     // demais ofertas do dia, banners fixos
-    var slides = [slideNatal(bf), slideBF(bf), slideIndicacao(indicacao)].filter(Boolean).concat(destaques, doDia.slice(0, 1), tema ? [tema] : [], doDia.slice(1), banners);
+    var slides = [slideVerao(), slideAnoNovo(bf), slideNatal(bf), slideBF(bf), slideIndicacao(indicacao)].filter(Boolean).concat(destaques, doDia.slice(0, 1), tema ? [tema] : [], doDia.slice(1), banners);
     banners = slides.join("");
 
     var beneficios = [
@@ -983,7 +1291,7 @@
           '<button class="seta seta--dir" type="button" data-banner="1" aria-label="Próximo banner">' + icone("seta", ' width="20" height="20"') + '</button>' +
           '<div class="banners__pontos" id="banners-pontos">' + slides.map(function (b, i) { return '<button type="button" data-ponto="' + i + '" aria-label="Banner ' + (i + 1) + '"></button>'; }).join("") + '</div>' : "") +
         '</div>' : "") +
-      secaoNatal(bf) + secaoBF(bf) +
+      secaoVerao(veraoProdutos()) + secaoAnoNovo(bf) + secaoNatal(bf) + secaoBF(bf) +
       '<ul class="beneficios">' + beneficios + '</ul>' +
       htmlEncartes() +
       (circulos ? '<section class="secao"><div class="secao__topo"><h2>Categorias</h2></div><div class="circulos">' + circulos + '</div></section>' : "") +
@@ -1000,7 +1308,7 @@
 
     var kit = kitCasa();
     if (kit.length >= 6) html += faixaProdutos("Farmácia em casa", kit, "", "");
-    html += secaoFarmaceutica() + secaoAvaliacao() + secaoLojas();
+    html += secaoJogos() + secaoFarmaceutica() + secaoAvaliacao() + secaoLojas();
 
     html += '<section class="secao" id="como-funciona"><div class="secao__topo"><h2>Como pedir pelo site</h2></div><ol class="passos">' +
       '<li class="passo"><strong>Escolha os produtos</strong><span>Busque pelo nome ou navegue pelas categorias e toque em Adicionar.</span></li>' +
@@ -1411,6 +1719,8 @@
     dados = json;
     bfTema();
     natalTema();
+    anoNovoTema();
+    veraoTema();
     dados.categorias = dados.categorias || [];
     dados.lojas.forEach(function (l) { lojaPorId[String(l.id)] = l; });
     dados.categorias.forEach(function (c) { c._nome = nomeCategoria(c.nome); c._qtd = 0; catPorId[c.id] = c; });

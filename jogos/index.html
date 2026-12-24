@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cantinho das Crianças | Drogaria Popular Farmanutri</title>
+<meta name="description" content="Jogos para crianças da Drogaria Popular Farmanutri: jogo da memória, caça-palavras, quebra-cabeça e quiz de hábitos saudáveis. Sem anúncios e sem cadastro.">
+<meta name="theme-color" content="#00A8E8">
+<link rel="canonical" href="https://drogariafarmanutri.com.br/jogos/">
+<style>
+:root{--azul:#00A8E8;--azul2:#0077B6;--sol:#FFC93C;--sol2:#F9A11B;--verm:#E3262B;--verde:#158F35;--roxo:#7B5CFF;--rosa:#FF6FA3;--texto:#1d2b3a;--fundo:#EAF8FF;--raio:22px;
+--fonte:ui-rounded,"Nunito","Varela Round","Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--fonte);color:var(--texto);background:var(--fundo) radial-gradient(circle at 12% 8%,#fff 0 26px,transparent 27px),radial-gradient(circle at 18% 8%,#fff 0 20px,transparent 21px),radial-gradient(circle at 86% 14%,#fff 0 24px,transparent 25px),radial-gradient(circle at 92% 14%,#fff 0 18px,transparent 19px);min-height:100vh;line-height:1.4}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--roxo);outline-offset:3px}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#fff;border-bottom:5px solid var(--sol)}
+.topo img{display:block;height:40px;width:auto}
+.voltar{font-weight:800;color:var(--azul2);text-decoration:none;padding:10px 14px;border-radius:999px;background:#E3F5FF;white-space:nowrap}
+.voltar:hover{background:#cdeeff}
+main{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:6px 0 6px;color:var(--azul2);text-align:center}
+h1 span{color:var(--verm)}
+.sub{text-align:center;margin:0 auto 20px;max-width:560px;font-size:18px}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.jogo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:20px 12px;border:0;border-radius:var(--raio);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s}
+.jogo:hover{transform:translateY(-3px)}
+.jogo:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.jogo b{font-size:clamp(20px,4.6vw,26px)}
+.jogo small{font-size:15px;opacity:.95}
+.jogo i{font-style:normal;font-size:54px;line-height:1}
+.j1{background:linear-gradient(160deg,#FF8A5B,#E3262B)}
+.j2{background:linear-gradient(160deg,#3DDC97,#158F35)}
+.j3{background:linear-gradient(160deg,#9B8CFF,#5B3FE0)}
+.j4{background:linear-gradient(160deg,#FFC93C,#F08A00);color:#3b2200}
+.aviso{margin:22px auto 0;max-width:620px;text-align:center;font-size:15px;color:#3b556b}
+.painel{background:#fff;border-radius:var(--raio);padding:16px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.barra h2{margin:0;font-size:clamp(22px,5vw,30px);color:var(--azul2)}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:17px;color:#fff;background:var(--azul2);box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.btn--claro{background:#E3F5FF;color:var(--azul2);box-shadow:0 4px 0 #b9e3f7}
+.btn--verde{background:var(--verde)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{border:3px solid #cfe9f7;background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;color:var(--azul2)}
+.chip[aria-pressed="true"]{background:var(--azul2);border-color:var(--azul2);color:#fff}
+.info{font-weight:800;color:#3b556b;margin:0 0 12px}
+/* memoria */
+.grade{display:grid;gap:10px;margin:0 auto;max-width:560px}
+.carta{aspect-ratio:1;border:0;border-radius:16px;font-size:clamp(34px,10vw,56px);background:linear-gradient(145deg,var(--azul),var(--roxo));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 rgba(0,0,0,.2);transition:transform .25s}
+.carta[data-aberta="1"]{background:#fff;box-shadow:inset 0 0 0 4px var(--sol),0 5px 0 rgba(0,0,0,.12);transform:rotateY(0)}
+.carta[data-par="1"]{background:#E4FFEC;box-shadow:inset 0 0 0 4px var(--verde)}
+.carta .q{font-weight:900;opacity:.9}
+/* caca-palavras */
+.cacagrade{display:grid;gap:4px;margin:0 auto;max-width:440px;user-select:none;-webkit-user-select:none}
+.letra{aspect-ratio:1;border:0;border-radius:10px;background:#F1F8FD;font-weight:900;font-size:clamp(18px,5.4vw,28px);color:var(--texto);padding:0}
+.letra[data-sel="1"]{background:var(--sol);box-shadow:0 0 0 3px var(--sol2)}
+.letra[data-ach="1"]{background:#BFF0CB;color:#0b5a21}
+.letra[data-ach="2"]{background:#FFD3E3;color:#8a1d4a}
+.letra[data-ach="3"]{background:#D9D2FF;color:#3a2a9c}
+.letra[data-ach="4"]{background:#FFE2B8;color:#7a4300}
+.letra[data-ach="5"]{background:#C7ECFF;color:#054a6e}
+.palavras{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px;padding:0;list-style:none}
+.palavras li{background:#F1F8FD;border-radius:999px;padding:6px 14px;font-weight:900;letter-spacing:.04em}
+.palavras li[data-ok="1"]{background:#BFF0CB;color:#0b5a21;text-decoration:line-through}
+.tremer{animation:trem .35s}
+@keyframes trem{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* quebra-cabeca */
+.quebra{display:grid;gap:4px;width:min(100%,460px);aspect-ratio:1;margin:0 auto;background:#cfe9f7;padding:4px;border-radius:16px}
+.peca{border:0;border-radius:8px;background-color:#fff;padding:0;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.peca[data-vazia="1"]{visibility:hidden}
+.peca[data-mover="1"]:hover{filter:brightness(1.08)}
+.previa{display:block;width:min(100%,220px);margin:0 auto 12px;border-radius:14px;box-shadow:0 0 0 4px var(--sol)}
+/* quiz */
+.pergunta{font-size:clamp(20px,4.8vw,26px);font-weight:900;margin:0 0 14px;color:var(--azul2)}
+.opcoes{display:grid;gap:10px}
+.opcao{border:4px solid #cfe9f7;background:#fff;border-radius:18px;padding:14px 16px;text-align:left;font-weight:800;font-size:18px}
+.opcao:hover:not([disabled]){border-color:var(--azul)}
+.opcao[data-r="ok"]{background:#E4FFEC;border-color:var(--verde)}
+.opcao[data-r="no"]{background:#FFE9E9;border-color:var(--verm)}
+.feed{margin:14px 0 0;padding:14px;border-radius:16px;background:#FFF8DC;font-weight:700}
+.feed[hidden]{display:none}
+.fim{text-align:center;padding:10px 0}
+.fim .grande{font-size:64px;line-height:1.1;margin:0}
+.fim h3{font-size:28px;margin:6px 0;color:var(--verde)}
+.fim .acoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.estrelas{font-size:40px;letter-spacing:4px}
+footer{max-width:860px;margin:0 auto;padding:0 14px 30px;text-align:center;font-size:14px;color:#3b556b}
+footer a{color:var(--azul2);font-weight:800}
+@media (min-width:700px){.menu{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <a class="voltar" href="../">&larr; Voltar ao site</a>
+  <img src="../logo-cab.webp" alt="Drogaria Popular Farmanutri" width="103" height="40">
+</header>
+<main id="app" aria-live="polite"></main>
+<footer>
+  <p>Farmanutri &middot; Saúde com preço popular. <a href="../">Ir para a loja virtual</a></p>
+</footer>
+<noscript><p style="text-align:center;padding:20px">Para jogar, ative o JavaScript no seu navegador.</p></noscript>
+<script>
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+  function $(s, r) { return (r || document).querySelector(s); }
+  function emb(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var timers = [];
+  function limpar() { timers.forEach(clearTimeout); timers = []; }
+  function depois(f, ms) { timers.push(setTimeout(f, ms)); }
+  function topo() { window.scrollTo(0, 0); }
+
+  /* ---------- Menu ---------- */
+  function menu() {
+    limpar();
+    app.innerHTML =
+      '<h1>Cantinho das <span>Crianças</span> &#129463;</h1>' +
+      '<p class="sub">Escolha um jogo, divirta-se e aprenda bons hábitos de saúde e higiene!</p>' +
+      '<div class="menu">' +
+      '<button class="jogo j1" data-ir="memoria"><i aria-hidden="true">&#129504;</i><b>Jogo da memória</b><small>Encontre os pares</small></button>' +
+      '<button class="jogo j2" data-ir="caca"><i aria-hidden="true">&#128269;</i><b>Caça-palavras</b><small>Ache as palavras</small></button>' +
+      '<button class="jogo j3" data-ir="quebra"><i aria-hidden="true">&#129513;</i><b>Quebra-cabeça</b><small>Monte a figura</small></button>' +
+      '<button class="jogo j4" data-ir="quiz"><i aria-hidden="true">&#127775;</i><b>Quiz saudável</b><small>Teste o que você sabe</small></button>' +
+      '</div>' +
+      '<p class="aviso">Jogos sem anúncios e sem cadastro. Crianças pequenas jogam melhor com um adulto por perto. &#128154;</p>';
+    topo();
+  }
+  function cabecalho(titulo) {
+    return '<div class="barra"><h2>' + titulo + '</h2><button class="btn btn--claro" data-ir="menu">&larr; Outros jogos</button></div>';
+  }
+  function vitoria(emoji, titulo, texto, de) {
+    return '<div class="fim"><p class="grande" aria-hidden="true">' + emoji + '</p><h3>' + titulo + '</h3><p>' + texto + '</p>' +
+      '<div class="acoes"><button class="btn btn--verde" data-ir="' + de + '">Jogar de novo</button><button class="btn btn--claro" data-ir="menu">Outros jogos</button></div></div>';
+  }
+
+  /* ---------- Memoria ---------- */
+  var FIGURAS = [["&#128705;", "banheira"], ["&#128703;", "chuveiro"], ["&#127777;&#65039;", "termômetro"], ["&#127822;", "maçã"], ["&#128167;", "gota de água"], ["&#129463;", "dente"],
+    ["&#129524;", "frasco de sabonete"], ["&#129371;", "copo de leite"], ["&#129365;", "cenoura"], ["&#127820;", "banana"], ["&#128564;", "dormindo"], ["&#129510;", "meias"]];
+  var mem = { n: 6 };
+  function memoria(n) {
+    limpar(); mem.n = n || mem.n;
+    var f = emb(FIGURAS.slice()).slice(0, mem.n), cartas = emb(f.concat(f)), cols = cartas.length === 20 ? 5 : 4;
+    mem.cartas = cartas; mem.aberta = null; mem.trava = false; mem.jog = 0; mem.pares = 0;
+    app.innerHTML = cabecalho("Jogo da memória") +
+      '<div class="painel"><div class="chips" role="group" aria-label="Nível">' +
+      [[6, "Fácil"], [8, "Médio"], [10, "Difícil"]].map(function (x) { return '<button class="chip" data-nivel="' + x[0] + '" aria-pressed="' + (x[0] === mem.n) + '">' + x[1] + '</button>'; }).join("") + '</div>' +
+      '<p class="info">Jogadas: <span id="mjog">0</span></p>' +
+      '<div class="grade" style="grid-template-columns:repeat(' + cols + ',1fr)">' +
+      cartas.map(function (c, i) { return '<button class="carta" data-carta="' + i + '" aria-label="Carta fechada"><span class="q">?</span></button>'; }).join("") +
+      '</div></div>';
+    topo();
+  }
+  function cartaClique(i) {
+    var el = $('[data-carta="' + i + '"]');
+    if (mem.trava || !el || el.getAttribute("data-aberta") === "1" || el.getAttribute("data-par") === "1") return;
+    el.setAttribute("data-aberta", "1");
+    el.innerHTML = mem.cartas[i][0]; el.setAttribute("aria-label", mem.cartas[i][1]);
+    if (mem.aberta === null) { mem.aberta = i; return; }
+    var a = mem.aberta; mem.aberta = null; mem.jog++; $("#mjog").textContent = mem.jog;
+    if (mem.cartas[a][1] === mem.cartas[i][1]) {
+      [a, i].forEach(function (k) { $('[data-carta="' + k + '"]').setAttribute("data-par", "1"); });
+      mem.pares++;
+      if (mem.pares === mem.n) depois(function () {
+        app.innerHTML = cabecalho("Jogo da memória") + '<div class="painel">' + vitoria("&#127942;", "Parabéns!", "Você achou todos os pares em " + mem.jog + " jogadas.", "memoria") + '</div>'; topo();
+      }, 700);
+    } else {
+      mem.trava = true;
+      depois(function () {
+        [a, i].forEach(function (k) { var c = $('[data-carta="' + k + '"]'); if (!c) return; c.removeAttribute("data-aberta"); c.innerHTML = '<span class="q">?</span>'; c.setAttribute("aria-label", "Carta fechada"); });
+        mem.trava = false;
+      }, 850);
+    }
+  }
+
+  /* ---------- Caca-palavras ---------- */
+  var POOL = ["DENTE", "BANHO", "AGUA", "FRUTA", "SABAO", "SONO", "MAOS", "VITAMINA", "SORRISO", "ESCOVA", "SOL", "PELE", "SAUDE", "LEITE", "LEGUME"];
+  var T = 8, caca = null;
+  function gerarCaca() {
+    for (var tent = 0; tent < 200; tent++) {
+      var g = [], i, j; for (i = 0; i < T; i++) { g.push([]); for (j = 0; j < T; j++) g[i].push(""); }
+      var palavras = emb(POOL.slice()).slice(0, 6), pos = {}, ok = true;
+      for (var w = 0; w < palavras.length && ok; w++) {
+        var p = palavras[w], colocou = false;
+        for (var t2 = 0; t2 < 60 && !colocou; t2++) {
+          var h = Math.random() < 0.5, di = h ? 0 : 1, dj = h ? 1 : 0;
+          var li = Math.floor(Math.random() * (T - di * (p.length - 1))), lj = Math.floor(Math.random() * (T - dj * (p.length - 1))), livre = true, k;
+          for (k = 0; k < p.length; k++) { var c = g[li + di * k][lj + dj * k]; if (c && c !== p[k]) { livre = false; break; } }
+          if (!livre) continue;
+          for (k = 0; k < p.length; k++) g[li + di * k][lj + dj * k] = p[k];
+          pos[p] = [li, lj, di, dj]; colocou = true;
+        }
+        if (!colocou) ok = false;
+      }
+      if (!ok) continue;
+      var AL = "ABCDEFGHIJLMNOPQRSTUV";
+      for (i = 0; i < T; i++) for (j = 0; j < T; j++) if (!g[i][j]) g[i][j] = AL.charAt(Math.floor(Math.random() * AL.length));
+      return { g: g, palavras: palavras, ach: {}, ini: null, n: 0 };
+    }
+  }
+  function cacaTela() {
+    limpar(); caca = gerarCaca();
+    app.innerHTML = cabecalho("Caça-palavras") +
+      '<div class="painel"><p class="info">Toque na primeira letra e depois na última letra da palavra. As palavras estão na horizontal ou na vertical.</p>' +
+      '<ul class="palavras" id="lista">' + caca.palavras.map(function (p) { return '<li data-p="' + p + '">' + p + '</li>'; }).join("") + '</ul>' +
+      '<div class="cacagrade" id="cg" style="grid-template-columns:repeat(' + T + ',1fr)">' +
+      caca.g.map(function (l, i) { return l.map(function (c, j) { return '<button class="letra" data-i="' + i + '" data-j="' + j + '" aria-label="Letra ' + c + '">' + c + '</button>'; }).join(""); }).join("") +
+      '</div></div>';
+    topo();
+  }
+  function cel(i, j) { return $('.letra[data-i="' + i + '"][data-j="' + j + '"]'); }
+  function cacaClique(i, j) {
+    var el = cel(i, j);
+    if (!caca.ini) { caca.ini = [i, j]; el.setAttribute("data-sel", "1"); return; }
+    var a = caca.ini; caca.ini = null;
+    var ini = cel(a[0], a[1]); if (ini) ini.removeAttribute("data-sel");
+    if (a[0] === i && a[1] === j) return;
+    var di = Math.sign(i - a[0]), dj = Math.sign(j - a[1]);
+    if (di !== 0 && dj !== 0) return falhou();
+    var n = Math.max(Math.abs(i - a[0]), Math.abs(j - a[1])) + 1, s = "", cels = [], k;
+    for (k = 0; k < n; k++) { s += caca.g[a[0] + di * k][a[1] + dj * k]; cels.push([a[0] + di * k, a[1] + dj * k]); }
+    var rev = s.split("").reverse().join(""), achou = null;
+    caca.palavras.forEach(function (p) { if (!caca.ach[p] && (p === s || p === rev)) achou = p; });
+    if (!achou) return falhou();
+    caca.ach[achou] = 1; caca.n++;
+    var cor = 1 + (caca.n % 5);
+    cels.forEach(function (c) { cel(c[0], c[1]).setAttribute("data-ach", String(cor)); });
+    $('#lista li[data-p="' + achou + '"]').setAttribute("data-ok", "1");
+    if (caca.n === caca.palavras.length) depois(function () {
+      app.innerHTML = cabecalho("Caça-palavras") + '<div class="painel">' + vitoria("&#127881;", "Muito bem!", "Você achou todas as palavras!", "caca") + '</div>'; topo();
+    }, 700);
+  }
+  function falhou() {
+    var g = $("#cg"); if (!g) return;
+    g.classList.remove("tremer"); void g.offsetWidth; g.classList.add("tremer");
+  }
+
+  /* ---------- Quebra-cabeca ---------- */
+  var IMG = (function () {
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">' +
+      '<defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4CC9F0"/><stop offset="1" stop-color="#CAF0F8"/></linearGradient></defs>' +
+      '<rect width="600" height="600" fill="url(#c)"/>' +
+      '<g stroke="#FFC93C" stroke-width="12" stroke-linecap="round"><path d="M480 40v-24M480 224v24M386 132h-24M598 132h-24M414 66l-17-17M546 198l17 17M546 66l17-17M414 198l-17 17"/></g>' +
+      '<circle cx="480" cy="132" r="64" fill="#FFC93C"/><path d="M455 125q7-9 14 0M491 125q7-9 14 0M458 148q22 20 44 0" fill="none" stroke="#B45309" stroke-width="6" stroke-linecap="round"/>' +
+      '<g fill="#fff"><ellipse cx="110" cy="110" rx="60" ry="26"/><ellipse cx="150" cy="96" rx="40" ry="26"/><ellipse cx="290" cy="170" rx="50" ry="20"/><ellipse cx="320" cy="158" rx="32" ry="20"/></g>' +
+      '<path d="M0 430q150-120 300-40t300-60V600H0z" fill="#7BD88F"/><path d="M0 500q200-90 400-20t200-30V600H0z" fill="#3FB562"/>' +
+      '<rect x="70" y="270" width="210" height="170" rx="10" fill="#FFF3D6" stroke="#E0B24A" stroke-width="6"/><path d="M52 276L175 190 298 276z" fill="#E3262B"/>' +
+      '<rect x="150" y="360" width="50" height="80" rx="6" fill="#0077B6"/><rect x="95" y="320" width="40" height="40" rx="4" fill="#BDE6F7" stroke="#0077B6" stroke-width="4"/><rect x="215" y="320" width="40" height="40" rx="4" fill="#BDE6F7" stroke="#0077B6" stroke-width="4"/>' +
+      '<g fill="#fff" stroke="#E3262B" stroke-width="5"><rect x="150" y="205" width="50" height="50" rx="8"/></g><path d="M175 214v32M159 230h32" stroke="#E3262B" stroke-width="12" stroke-linecap="round"/>' +
+      '<rect x="420" y="400" width="20" height="70" fill="#8B5A2B"/><circle cx="430" cy="380" r="52" fill="#2FA84F"/><circle cx="400" cy="400" r="34" fill="#38BE5C"/><circle cx="462" cy="404" r="34" fill="#38BE5C"/>' +
+      '<g transform="translate(330 400)"><path d="M10 20q-6 50 14 90 10 20 22 0l8-34 8 34c12 20 22 0 22-0 20-40 14-70 8-90q-16-22-42-8-26-14-40 8z" fill="#fff" stroke="#9BB7C9" stroke-width="5"/><circle cx="36" cy="52" r="5" fill="#1d2b3a"/><circle cx="66" cy="52" r="5" fill="#1d2b3a"/><path d="M40 68q11 12 22 0" fill="none" stroke="#E3262B" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="64" r="6" fill="#FFB3C7"/><circle cx="74" cy="64" r="6" fill="#FFB3C7"/></g>' +
+      '<g><circle cx="90" cy="520" r="14" fill="#FF6FA3"/><circle cx="150" cy="545" r="14" fill="#FFC93C"/><circle cx="240" cy="525" r="14" fill="#fff"/><circle cx="300" cy="555" r="14" fill="#FF6FA3"/><circle cx="520" cy="540" r="14" fill="#FFC93C"/></g>' +
+      '</svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
+  })();
+  var qb = { n: 3 };
+  function quebra(n) {
+    limpar(); qb.n = n || qb.n; var N = qb.n, t = [], i;
+    for (i = 0; i < N * N; i++) t.push(i);          // t[pos] = peca na posicao; ultima = vazia
+    var vazia = N * N - 1, ant = -1, passos = N === 3 ? 80 : 200;
+    for (var s = 0; s < passos; s++) {
+      var vz = vazia, r = Math.floor(vz / N), c = vz % N, viz = [];
+      if (r > 0) viz.push(vz - N); if (r < N - 1) viz.push(vz + N); if (c > 0) viz.push(vz - 1); if (c < N - 1) viz.push(vz + 1);
+      viz = viz.filter(function (x) { return x !== ant; });
+      var m = viz[Math.floor(Math.random() * viz.length)];
+      t[vazia] = t[m]; t[m] = N * N - 1; ant = vazia; vazia = m;
+    }
+    if (t.every(function (v, k) { return v === k; })) return quebra(N);
+    qb.t = t; qb.jog = 0; qb.fim = false;
+    app.innerHTML = cabecalho("Quebra-cabeça") +
+      '<div class="painel"><div class="chips" role="group" aria-label="Nível">' +
+      [[3, "Fácil"], [4, "Médio"]].map(function (x) { return '<button class="chip" data-qnivel="' + x[0] + '" aria-pressed="' + (x[0] === N) + '">' + x[1] + '</button>'; }).join("") + '</div>' +
+      '<p class="info">Toque numa peça ao lado do espaço vazio para movê-la. Jogadas: <span id="qjog">0</span></p>' +
+      '<img class="previa" src="' + IMG + '" alt="Figura que você deve montar: um dia de sol, uma farmácia e um dentinho feliz">' +
+      '<div class="quebra" id="qb" style="grid-template-columns:repeat(' + N + ',1fr)"></div></div>';
+    desenhaQb(); topo();
+  }
+  function desenhaQb() {
+    var N = qb.n, h = "";
+    qb.t.forEach(function (p, pos) {
+      var vazia = p === N * N - 1 && !qb.fim, x = (p % N) / (N - 1) * 100, y = Math.floor(p / N) / (N - 1) * 100;
+      h += '<button class="peca" data-pos="' + pos + '"' + (vazia ? ' data-vazia="1" tabindex="-1" aria-hidden="true"' : ' aria-label="Peça ' + (p + 1) + '"') +
+        ' style="background-image:url(\'' + IMG + '\');background-size:' + N * 100 + '% ' + N * 100 + '%;background-position:' + x + '% ' + y + '%"></button>';
+    });
+    $("#qb").innerHTML = h;
+  }
+  function quebraClique(pos) {
+    if (qb.fim) return;
+    var N = qb.n, vz = qb.t.indexOf(N * N - 1), r = Math.floor(pos / N), c = pos % N, vr = Math.floor(vz / N), vc = vz % N;
+    if (Math.abs(r - vr) + Math.abs(c - vc) !== 1) return;
+    qb.t[vz] = qb.t[pos]; qb.t[pos] = N * N - 1; qb.jog++; $("#qjog").textContent = qb.jog;
+    if (qb.t.every(function (v, k) { return v === k; })) {
+      qb.fim = true; desenhaQb();
+      depois(function () {
+        app.innerHTML = cabecalho("Quebra-cabeça") + '<div class="painel"><img class="previa" src="' + IMG + '" alt="Figura completa">' + vitoria("&#127752;", "Você conseguiu!", "Quebra-cabeça montado em " + qb.jog + " jogadas.", "quebra") + '</div>'; topo();
+      }, 900);
+    } else desenhaQb();
+  }
+
+  /* ---------- Quiz ---------- */
+  var PERGUNTAS = [
+    ["Quando é bom escovar os dentes?", ["Depois das refeições e antes de dormir", "Só uma vez por semana", "Só quando o dente dói"], 0, "Isso mesmo! Escovar os dentes todos os dias mantém o sorriso bonito e saudável."],
+    ["Quando devemos lavar as mãos?", ["Só quando estão sujas de lama", "Antes de comer e depois de usar o banheiro", "Nunca, o sabonete é só enfeite"], 1, "Mãos limpas ajudam a evitar muitos germes. Água e sabonete são grandes amigos!"],
+    ["Qual é a melhor bebida para o corpo?", ["Água", "Refrigerante todos os dias", "Suco de caixinha o dia inteiro"], 0, "A água ajuda o corpo a funcionar bem. Beba água ao longo do dia!"],
+    ["Quais alimentos ajudam a crescer forte?", ["Só balas e doces", "Frutas, legumes e verduras", "Só salgadinhos"], 1, "Frutas, legumes e verduras têm vitaminas que o corpo adora."],
+    ["Quem pode dar remédio para uma criança?", ["Um adulto responsável, com orientação de médico ou farmacêutico", "Um amiguinho", "A própria criança, escondida"], 0, "Remédio é coisa séria: criança nunca toma sozinha. Sempre com um adulto responsável."],
+    ["O que fazer ao tossir ou espirrar?", ["Cobrir a boca com o braço ou um lenço", "Espirrar na mão do amigo", "Segurar a respiração"], 0, "Cobrir a boca e o nariz evita espalhar germes para os outros."],
+    ["O que ajuda a proteger a pele do sol?", ["Protetor solar, chapéu e sombra", "Ficar no sol o dia todo sem nada", "Passar óleo de cozinha"], 0, "Protetor solar, chapéu e sombra cuidam da sua pele nos dias de sol."],
+    ["Dormir bem ajuda a...", ["Ter energia, aprender e crescer", "Ficar com sono o dia todo", "Esquecer de brincar"], 0, "Uma boa noite de sono deixa a gente cheio de energia para brincar e aprender."],
+    ["Se você não se sente bem ou está com dor, o que deve fazer?", ["Avisar um adulto de confiança", "Esconder de todo mundo", "Procurar remédio sozinho"], 0, "Avisar um adulto é o primeiro passo para cuidar de você."],
+    ["Por que é bom tomar banho todos os dias?", ["Para ficar limpo e cheiroso", "Para gastar a água", "Não é bom tomar banho"], 0, "O banho tira a sujeira e deixa a gente limpinho e cheiroso."]
+  ];
+  var qz = null;
+  function quiz() {
+    limpar(); qz = { lista: emb(PERGUNTAS.slice()).slice(0, 5), i: 0, pontos: 0, resp: false };
+    quizPergunta();
+  }
+  function quizPergunta() {
+    var q = qz.lista[qz.i], ordem = emb([0, 1, 2]);
+    qz.ordem = ordem; qz.resp = false;
+    app.innerHTML = cabecalho("Quiz saudável") +
+      '<div class="painel"><p class="info">Pergunta ' + (qz.i + 1) + ' de ' + qz.lista.length + '</p>' +
+      '<h3 class="pergunta">' + esc(q[0]) + '</h3><div class="opcoes">' +
+      ordem.map(function (o, k) { return '<button class="opcao" data-op="' + k + '">' + esc(q[1][o]) + '</button>'; }).join("") +
+      '</div><div class="feed" id="feed" hidden></div></div>';
+    topo();
+  }
+  function quizResp(k) {
+    if (qz.resp) return; qz.resp = true;
+    var q = qz.lista[qz.i], certo = qz.ordem[k] === q[2];
+    if (certo) qz.pontos++;
+    document.querySelectorAll(".opcao").forEach(function (b, idx) {
+      b.disabled = true;
+      if (qz.ordem[idx] === q[2]) b.setAttribute("data-r", "ok"); else if (idx === k) b.setAttribute("data-r", "no");
+    });
+    var f = $("#feed"); f.hidden = false;
+    var ultimo = qz.i === qz.lista.length - 1;
+    f.innerHTML = '<p style="margin:0 0 10px">' + (certo ? "&#127881; Acertou! " : "&#128578; Quase! ") + esc(q[3]) + '</p><button class="btn btn--verde" data-prox="1">' + (ultimo ? "Ver resultado" : "Próxima pergunta") + '</button>';
+    var bt = $("[data-prox]"); if (bt) bt.focus();
+  }
+  function quizProx() {
+    qz.i++;
+    if (qz.i < qz.lista.length) return quizPergunta();
+    var p = qz.pontos, n = qz.lista.length, est = "";
+    for (var s = 0; s < n; s++) est += s < p ? "&#11088;" : "&#9734;";
+    app.innerHTML = cabecalho("Quiz saudável") + '<div class="painel"><div class="fim"><p class="estrelas" aria-hidden="true">' + est + '</p><h3>' +
+      (p === n ? "Você é campeão da saúde!" : p >= 3 ? "Muito bem!" : "Bom começo!") + '</h3><p>Você acertou ' + p + ' de ' + n + ' perguntas.</p>' +
+      '<div class="acoes"><button class="btn btn--verde" data-ir="quiz">Jogar de novo</button><button class="btn btn--claro" data-ir="menu">Outros jogos</button></div></div></div>';
+    topo();
+  }
+
+  /* ---------- Eventos ---------- */
+  var IR = { menu: menu, memoria: function () { memoria(); }, caca: cacaTela, quebra: function () { quebra(); }, quiz: quiz };
+  app.addEventListener("click", function (e) {
+    var t = e.target, el;
+    if ((el = t.closest("[data-ir]"))) { IR[el.getAttribute("data-ir")](); return; }
+    if ((el = t.closest("[data-nivel]"))) { memoria(parseInt(el.getAttribute("data-nivel"), 10)); return; }
+    if ((el = t.closest("[data-carta]"))) { cartaClique(parseInt(el.getAttribute("data-carta"), 10)); return; }
+    if ((el = t.closest(".letra"))) { cacaClique(parseInt(el.getAttribute("data-i"), 10), parseInt(el.getAttribute("data-j"), 10)); return; }
+    if ((el = t.closest("[data-qnivel]"))) { quebra(parseInt(el.getAttribute("data-qnivel"), 10)); return; }
+    if ((el = t.closest(".peca"))) { quebraClique(parseInt(el.getAttribute("data-pos"), 10)); return; }
+    if ((el = t.closest("[data-op]"))) { quizResp(parseInt(el.getAttribute("data-op"), 10)); return; }
+    if (t.closest("[data-prox]")) { quizProx(); return; }
+  });
+  menu();
+})();
+</script>
+</body>
+</html>
