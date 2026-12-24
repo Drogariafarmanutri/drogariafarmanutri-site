@@ -855,6 +855,10 @@
   function cfgAvaliacao() { return CFG.avaliacao_google === undefined ? AVALIACAO_PADRAO : CFG.avaliacao_google; }
   function cfgKitCasa() { return CFG.kit_casa === undefined ? KIT_CASA_PADRAO : CFG.kit_casa; }
 
+  // Farmaceutica na pagina inicial (foto em img/). Troque no config.js com farmaceutica: { nome, cargo, foto } ou farmaceutica: null para esconder.
+  var FARMACEUTICA_PADRAO = { nome: "Carol", cargo: "Farmacêutica", foto: "img/carol-farmaceutica.webp" };
+  function cfgFarmaceutica() { return CFG.farmaceutica === undefined ? FARMACEUTICA_PADRAO : CFG.farmaceutica; }
+
   function kitCasa() {
     var termos = cfgKitCasa() || [];
     var vistos = {}, itens = [];
@@ -868,6 +872,20 @@
 
   function linkComoChegar(l) {
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([l.endereco, l.bairro, l.cidade].filter(Boolean).join(", "));
+  }
+
+  function secaoFarmaceutica() {
+    var f = cfgFarmaceutica();
+    if (!f || !f.foto) return "";
+    var nome = f.nome || "nossa farmacêutica";
+    return '<section class="secao"><div class="farma">' +
+      '<figure class="farma__foto"><img src="' + esc(f.foto) + '" alt="' + esc(nome) + ', ' + esc((f.cargo || "farmacêutica").toLowerCase()) + ' da Farmanutri, de jaleco na loja" width="720" height="900" loading="lazy">' +
+      '<figcaption><strong>' + esc(nome) + '</strong><span>' + esc(f.cargo || "Farmacêutica") + '</span></figcaption></figure>' +
+      '<div class="farma__txt"><h2>Orientação farmacêutica</h2>' +
+      '<p>Tem dúvida sobre como usar um produto, horários ou cuidados? Converse com a ' + esc(nome) + ', farmacêutica da Farmanutri, pelo WhatsApp antes de comprar.</p>' +
+      '<p class="farma__nota">A orientação farmacêutica não substitui a consulta médica.</p>' +
+      '<a class="botao botao--marca farma__botao" href="' + esc(linkWhats("", "Olá! Vim pelo site da Farmanutri e gostaria de falar com a farmacêutica.")) + '" target="_blank" rel="noopener">Falar com a farmacêutica</a>' +
+      '</div></div></section>';
   }
 
   function secaoAvaliacao() {
@@ -982,7 +1000,7 @@
 
     var kit = kitCasa();
     if (kit.length >= 6) html += faixaProdutos("Farmácia em casa", kit, "", "");
-    html += secaoAvaliacao() + secaoLojas();
+    html += secaoFarmaceutica() + secaoAvaliacao() + secaoLojas();
 
     html += '<section class="secao" id="como-funciona"><div class="secao__topo"><h2>Como pedir pelo site</h2></div><ol class="passos">' +
       '<li class="passo"><strong>Escolha os produtos</strong><span>Busque pelo nome ou navegue pelas categorias e toque em Adicionar.</span></li>' +

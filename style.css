@@ -561,3 +561,22 @@ body.buscando #form-busca { opacity: .6; }
   .avalia__estrelas { align-self: center; }
   .lojas-home { grid-template-columns: 1fr; }
 }
+
+/* ===== Orientacao farmaceutica (foto da farmaceutica) ===== */
+.farma { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; background: var(--branco); border-radius: var(--raio); overflow: hidden; }
+.farma__foto { position: relative; margin: 0; background: var(--marca-clara); }
+.farma__foto img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top center; }
+.farma__foto figcaption { position: absolute; left: 12px; bottom: 12px; background: rgba(255,255,255,.94); border-radius: 10px; padding: 8px 14px; line-height: 1.2; box-shadow: 0 2px 8px rgba(38,32,31,.18); }
+.farma__foto figcaption strong { display: block; font: 800 18px/1.1 var(--f-titulo); font-stretch: 88%; }
+.farma__foto figcaption span { font-size: 13px; color: var(--apagado); }
+.farma__txt { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.farma__txt h2 { font: 800 clamp(22px, 3vw, 30px)/1.1 var(--f-titulo); font-stretch: 88%; margin: 0; }
+.farma__txt p { margin: 0; font-size: 17px; line-height: 1.5; }
+.farma__txt .farma__nota { font-size: 14px; color: var(--apagado); }
+.farma__botao { align-self: flex-start; margin-top: 4px; }
+@media (max-width: 700px) {
+  .farma { grid-template-columns: 1fr; }
+  .farma__foto img { aspect-ratio: 4 / 4; max-height: 380px; }
+  .farma__txt { padding: 20px; }
+  .farma__botao { align-self: stretch; text-align: center; }
+}
