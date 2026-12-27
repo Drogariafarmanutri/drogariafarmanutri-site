@@ -1,6 +1,15 @@
 {
-    "atualizado": "2026-12-27T00:00:01-03:00",
+    "atualizado": "2026-12-27T07:00:10-03:00",
     "encartes": [
+        {
+            "id": "ub9vcq",
+            "titulo": "Oferta do dia",
+            "oferta": true,
+            "imagens": [
+                "encartes/ub9vcq-1-dd81481a46.jpg"
+            ],
+            "ate": "2026-12-27"
+        },
         {
             "id": "sdh5b8",
             "titulo": "Ofertas",
