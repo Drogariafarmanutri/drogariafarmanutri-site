@@ -1,6 +1,15 @@
 {
-    "atualizado": "2026-12-30T00:00:01-03:00",
+    "atualizado": "2026-12-30T15:00:03-03:00",
     "encartes": [
+        {
+            "id": "hmm2st",
+            "titulo": "Oferta do dia",
+            "oferta": true,
+            "imagens": [
+                "encartes/hmm2st-1-645bf78615.jpg"
+            ],
+            "ate": "2026-12-30"
+        },
         {
             "id": "sdh5b8",
             "titulo": "Ofertas",
