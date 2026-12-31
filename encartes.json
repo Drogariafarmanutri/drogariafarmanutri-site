@@ -1,15 +1,6 @@
 {
-    "atualizado": "2026-12-30T17:00:10-03:00",
+    "atualizado": "2026-12-31T00:00:02-03:00",
     "encartes": [
-        {
-            "id": "m844nz",
-            "titulo": "Oferta do dia",
-            "oferta": true,
-            "imagens": [
-                "encartes/m844nz-1-850c1f92e5.jpg"
-            ],
-            "ate": "2026-12-30"
-        },
         {
             "id": "sdh5b8",
             "titulo": "Ofertas",
@@ -66,18 +57,6 @@
                 "encartes/u58azq-6-788b6d43be.jpg"
             ],
             "ate": "2026-12-31"
-        },
-        {
-            "id": "rpr2uw",
-            "titulo": "Ofertas",
-            "oferta": false,
-            "imagens": [
-                "encartes/rpr2uw-1-b9670fb862.jpg",
-                "encartes/rpr2uw-2-8b14f585e5.jpg",
-                "encartes/rpr2uw-3-a278ccc10f.jpg",
-                "encartes/rpr2uw-4-f4f3a44b9e.jpg"
-            ],
-            "ate": "2026-12-30"
         }
     ]
 }
