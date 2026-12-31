@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#B8161C">
+<title>Atendimento | Farmanutri</title>
+<link rel="icon" href="../favicon.png">
+<!-- Continuação do atendimento do WhatsApp. O link é pessoal e vence em 20 h. De propósito, esta página NÃO carrega estatísticas nem anúncios. -->
+<style>
+:root{--marca:#B8161C;--verde:#0F7329;--verde-claro:#E5F4E8;--tinta:#26201F;--apagado:#635A58;--linha:#E7DFDD;--fundo:#F6F3F2}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);background:var(--fundo)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #1F6FD6;outline-offset:2px}
+.app{display:flex;flex-direction:column;height:100dvh;max-width:720px;margin:0 auto;background:#fff}
+header{display:flex;gap:12px;align-items:center;padding:10px 14px;background:var(--marca);color:#fff;padding-top:max(10px,env(safe-area-inset-top))}
+header img{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:contain;padding:5px;flex:none}
+header h1{font-size:18px;margin:0;line-height:1.25}
+header p{margin:2px 0 0;font-size:14px}
+.selo{background:var(--verde-claro);color:#0B5A20;font-size:14px;padding:8px 14px;text-align:center}
+#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--fundo);overscroll-behavior:contain}
+.dia{align-self:center;font-size:13px;color:var(--apagado)}
+.b{max-width:85%;padding:9px 12px;border-radius:14px;background:#fff;border:1px solid var(--linha);align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
+.b.cliente{align-self:flex-end;background:var(--verde-claro);border-color:#C4E3CB}
+.b .quem{display:block;font-size:13px;font-weight:700;color:var(--marca);margin-bottom:2px}
+.b .hora{display:block;font-size:12px;color:var(--apagado);text-align:right;margin-top:3px}
+.b img.foto{display:block;max-width:100%;max-height:320px;border-radius:8px;margin-bottom:6px}
+.b img.fig{display:block;width:128px;height:128px}
+.b video{max-width:100%;border-radius:8px}
+.b.falhou{border-color:#D0141C}
+.b .de-novo{background:none;border:0;color:#A80F16;font-weight:700;padding:6px 0;text-decoration:underline}
+.ops{display:grid;gap:6px;margin-top:8px;white-space:normal}
+.ops button,.copiar{min-height:44px;background:#fff;color:var(--verde);border:1.5px solid var(--verde);border-radius:10px;padding:8px 12px;font-weight:700;text-align:center;width:100%}
+.ops small{display:block;font-weight:400;color:var(--apagado)}
+.ops button:disabled{opacity:.55;cursor:default}
+.copiar{background:var(--verde);color:#fff;margin-top:8px}
+.pix{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+form{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--linha);background:#fff}
+textarea{flex:1;min-width:0;resize:none;max-height:130px;padding:11px 13px;border:1.5px solid #857B78;border-radius:12px;font:inherit}
+form button{min-width:48px;min-height:48px;border-radius:12px;border:0;background:var(--verde);color:#fff;font-weight:700;padding:0 16px}
+form .foto-b{background:#fff;color:var(--tinta);border:1.5px solid #857B78;padding:0 10px}
+.zap{display:block;text-align:center;padding:12px;color:var(--verde);font-weight:700;background:#fff;border:0;border-top:1px solid var(--linha);width:100%;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.cheia{margin:auto;padding:28px 22px;text-align:center;max-width:440px}
+.cheia img{width:84px}
+.cheia h1{font-size:23px;margin:14px 0 8px;line-height:1.25}
+.cheia p{margin:0 0 18px}
+.bt{display:block;width:100%;min-height:50px;padding:13px 18px;border-radius:12px;background:var(--verde);color:#fff;font-weight:700;border:0;text-decoration:none;margin-top:10px}
+.bt.sec{background:#fff;color:var(--verde);border:1.5px solid var(--verde)}
+.aviso{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#26201F;color:#fff;padding:11px 16px;border-radius:10px;width:max-content;max-width:90%;font-size:15px;z-index:5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<div class="app" id="app"><div class="cheia" role="status"><img src="../logo-cruz.png" alt="Farmanutri"><p>Abrindo o seu atendimento…</p></div></div>
+<script type="module">
+const TESTE = new URLSearchParams(location.search).get("a") === "teste";
+const BASE = TESTE ? "https://zffvzydvtsjsvjvqysgx.supabase.co" : "https://pfhkysaprroqgfbzrgsr.supabase.co";
+const ANON = TESTE ? "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpmZnZ6eWR2dHNqc3ZqdnF5c2d4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTg4MzksImV4cCI6MjExMjQ5NDgzOX0.JejMGZL1Gl298d8x8QGaGI4kXIgh6_t8hQ9-1i3PrGQ" : "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBmaGt5c2FwcnJvcWdmYnpyZ3NyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwNTUyNDEsImV4cCI6MjEwODYzMTI0MX0.1qruKa3F6IFEoyjqwLn1UBMNRHOZFtIWxBLFIOIdHVA"; // chave pública (a mesma que os outros sites da Farmanutri usam); sozinha não abre conversa nenhuma
+const ZAP_PADRAO = "553832124433";
+const app = document.getElementById("app");
+// O código do link sai da barra de endereço assim que a página abre (não fica à vista nem vai junto se a pessoa compartilhar a tela).
+let token = location.hash.slice(1);
+try { if (token) sessionStorage.setItem("atd", token); else token = sessionStorage.getItem("atd") || ""; } catch {}
+if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+
+const S = { tela: "", zap: ZAP_PADRAO, msgs: [], pend: [], usados: new Set(), atendente: null, nome: null, canal: null, ocupado: false, relogio: null };
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)));
+const el = (tag, attrs = {}, ...filhos) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (v == null || v === false) continue; if (k === "onclick") e.addEventListener("click", v); else if (k === "class") e.className = v; else e.setAttribute(k, v === true ? "" : v); }
+  for (const f of filhos) if (f != null && f !== false) e.append(f);
+  return e;
+};
+async function api(acao, dados = {}) {
+  const r = await fetch(`${BASE}/functions/v1/wa-pagina`, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ token, acao, ...dados }), signal: AbortSignal.timeout(30000) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok && !j.estado) throw Object.assign(new Error(j.erro || "falha"), { status: r.status });
+  return j;
+}
+function aviso(t) { document.querySelector(".aviso")?.remove(); const a = el("div", { class: "aviso", role: "alert" }, t); document.body.append(a); setTimeout(() => a.remove(), 4000); }
+const linkZap = () => `https://wa.me/${S.zap}`;
+
+// ---------- telas cheias (fora da conversa) ----------
+function telaCheia(chave, titulo, texto, continuar) {
+  if (S.tela === chave) return;
+  S.tela = chave; parar();
+  app.replaceChildren(el("main", { class: "cheia" }, el("img", { src: "../logo-cruz.png", alt: "Farmanutri" }), el("h1", {}, titulo), el("p", {}, texto),
+    el("a", { class: "bt", href: linkZap() }, "Abrir o WhatsApp"), continuar && el("button", { class: "bt sec", type: "button", onclick: () => entrar() }, "Continuar por aqui")));
+}
+function aplicar(r) {
+  if (r.whatsapp) S.zap = r.whatsapp;
+  if (r.estado === "expirado") return telaCheia("expirado", "Este link já venceu", "Por segurança, ele vale só por algumas horas. É só chamar a Farmanutri no WhatsApp que a gente continua o atendimento.");
+  if (r.estado === "whatsapp") return telaCheia("whatsapp", "Seu atendimento está no WhatsApp", "A conversa continua lá, com a mesma equipe. Se preferir, dá para voltar para esta página.", true);
+  if (r.estado === "desligado") return telaCheia("desligado", "Vamos continuar no WhatsApp", "O atendimento por esta página está em pausa. A sua conversa continua no WhatsApp, com a mesma equipe.");
+  if (r.estado === "encerrado" && !r.mensagens?.length && !S.msgs.length) return telaCheia("encerrado", "Este atendimento foi finalizado", "Se precisar de mais alguma coisa, é só chamar a Farmanutri no WhatsApp.");
+  S.nome = r.nome ?? S.nome; S.atendente = r.atendente ?? null; S.encerrado = r.estado === "encerrado";
+  if (r.mensagens) { S.msgs = r.mensagens; const ok = new Set(r.mensagens.map((m) => m.uid)); S.pend = S.pend.filter((p) => !ok.has(p.uid)); }
+  if (S.tela !== "conversa") montar();
+  cabecalho(); desenhar(); if (S.encerrado) parar(); else ouvir(r.topico);
+}
+
+// ---------- conversa ----------
+function montar() {
+  S.tela = "conversa";
+  app.replaceChildren(
+    el("header", {}, el("img", { src: "../logo-cruz.png", alt: "" }), el("div", {}, el("h1", { id: "titulo" }), el("p", { id: "sub" }))),
+    el("div", { class: "selo" }, "🔒 Atendimento oficial da Farmanutri. Nunca pedimos senha nem dados de cartão."),
+    el("main", { id: "msgs", "aria-live": "polite", "aria-label": "Conversa" }),
+    el("form", { id: "f" },
+      el("button", { type: "button", class: "foto-b", "aria-label": "Enviar foto", onclick: () => document.getElementById("arq").click() }, "📷"),
+      el("input", { type: "file", id: "arq", accept: "image/*", hidden: true }),
+      el("label", { class: "sr", for: "txt" }, "Sua mensagem"), el("textarea", { id: "txt", rows: "1", maxlength: "1500", placeholder: "Escreva aqui" }),
+      el("button", { type: "submit" }, "Enviar")),
+    el("button", { class: "zap", id: "zap", type: "button", onclick: prefereZap }, "Prefiro voltar para o WhatsApp"));
+  document.getElementById("f").addEventListener("submit", (ev) => { ev.preventDefault(); const t = document.getElementById("txt"), v = t.value.trim(); if (!v) return; t.value = ""; t.style.height = ""; mandar({ acao: "enviar", texto: v }); t.focus(); });
+  const txt = document.getElementById("txt");
+  txt.addEventListener("input", () => { txt.style.height = "auto"; txt.style.height = Math.min(txt.scrollHeight + 3, 130) + "px"; });
+  txt.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing && matchMedia("(hover:hover)").matches) { ev.preventDefault(); document.getElementById("f").requestSubmit(); } });
+  document.getElementById("arq").addEventListener("change", escolherFoto);
+}
+function cabecalho() {
+  document.getElementById("titulo").textContent = S.nome ? `Olá, ${S.nome}!` : "Olá!";
+  document.getElementById("sub").textContent = S.encerrado ? "Atendimento finalizado" : S.atendente ? `Você está falando com ${S.atendente}, da Farmanutri` : "Você está na fila da Farmanutri. Já vamos te atender.";
+  document.getElementById("f").hidden = S.encerrado; document.getElementById("f").style.display = S.encerrado ? "none" : "";
+  document.getElementById("zap").textContent = S.encerrado ? "Chamar no WhatsApp" : "Prefiro voltar para o WhatsApp";
+}
+// *negrito* do WhatsApp e links viram formatação; o resto é sempre texto puro.
+function formatar(t) {
+  const f = document.createDocumentFragment();
+  for (const p of String(t).split(/(https:\/\/[^\s<>"']+|\*[^*\n]+\*)/)) {
+    if (/^https:\/\//.test(p)) f.append(el("a", { href: p, target: "_blank", rel: "noopener noreferrer" }, p));
+    else if (/^\*[^*\n]+\*$/.test(p)) f.append(el("strong", {}, p.slice(1, -1)));
+    else if (p) f.append(p);
+  }
+  return f;
+}
+const ehPix = (t) => /^000201\S{40,}$/.test(String(t).trim()) || /^000201[\s\S]{40,}6304[0-9A-F]{4}$/i.test(String(t).trim());
+async function copiar(t, b) {
+  try { await navigator.clipboard.writeText(t); }
+  catch { const a = el("textarea", { style: "position:fixed;opacity:0" }); a.value = t; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); }
+  b.textContent = "✓ Copiado! Cole no app do banco"; setTimeout(() => (b.textContent = "Copiar código Pix"), 5000);
+}
+function bolha(m) {
+  const d = el("div", { class: `b ${m.de}${m.falhou ? " falhou" : ""}`, "data-id": m.id || m.uid });
+  if (m.de !== "cliente") d.append(el("span", { class: "quem" }, m.de === "robo" ? "Farmanutri (automático)" : S.atendente || "Farmanutri"));
+  if (/^(https:|blob:)/.test(m.imagem || "")) { const i = el("img", { class: "foto", src: m.imagem, alt: m.de === "cliente" ? "Foto que você enviou" : "Foto enviada pela Farmanutri" }); i.addEventListener("error", () => i.replaceWith("📷 Foto")); d.append(i); }
+  else if (m.imagem) d.append("📷 Foto");
+  if (/^https:/.test(m.figurinha || "")) d.append(el("img", { class: "fig", src: m.figurinha, alt: "Figurinha" }));
+  if (/^https:/.test(m.video || "")) d.append(el("video", { src: m.video, controls: true, playsinline: true }));
+  if (m.texto) {
+    if (m.de !== "cliente" && ehPix(m.texto)) { const c = m.texto.trim(); d.append(el("div", { class: "pix" }, c)); const b = el("button", { type: "button", class: "copiar" }, "Copiar código Pix"); b.addEventListener("click", () => copiar(c, b)); d.append(b); }
+    else d.append(formatar(m.texto));
+  }
+  if (m.opcoes?.length) {
+    const lista = el("div", { class: "ops" }), usado = S.usados.has(m.id) || S.encerrado;
+    const pôr = (o) => lista.append(el("button", { type: "button", disabled: usado, onclick: () => { S.usados.add(m.id); mandar({ acao: "opcao", id: o.id, texto: o.titulo }); } }, o.titulo, o.descricao && el("small", {}, o.descricao)));
+    m.opcoes.forEach(pôr); d.append(lista);
+  }
+  if (m.falhou) d.append(el("button", { type: "button", class: "de-novo", onclick: () => { S.pend = S.pend.filter((p) => p !== m); mandar(m.pedido, m.uid, m.imagem); } }, "Não enviou. Tentar de novo"));
+  else d.append(el("span", { class: "hora" }, m.pedido ? "enviando…" : new Date(m.em).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })));
+  return d;
+}
+let assinatura = "";
+function desenhar(fim) {
+  const cx = document.getElementById("msgs"); if (!cx) return;
+  const sig = JSON.stringify([S.msgs.map((m) => m.id), S.pend.map((p) => [p.uid, p.falhou]), [...S.usados], S.encerrado, S.atendente]);
+  if (sig === assinatura && cx.childElementCount) return;
+  assinatura = sig;
+  const noFim = fim || cx.scrollHeight - cx.scrollTop - cx.clientHeight < 80 || !cx.childElementCount;
+  const itens = [...S.msgs, ...S.pend].map(bolha);
+  if (!itens.length) itens.push(el("p", { class: "dia" }, "Pode escrever aqui. As respostas da equipe aparecem nesta tela."));
+  if (S.encerrado) itens.push(el("p", { class: "dia" }, "Este atendimento foi finalizado. Precisa de mais alguma coisa? Chame no WhatsApp."));
+  cx.replaceChildren(...itens);
+  if (noFim) cx.scrollTop = cx.scrollHeight;
+}
+async function mandar(pedido, id = uid(), imagem = null) {
+  const p = { uid: id, de: "cliente", texto: pedido.acao === "foto" ? "" : pedido.texto, imagem, pedido };
+  S.pend.push(p); desenhar(true);
+  const { acao, ...dados } = pedido;
+  try { aplicar(await api(acao, { ...dados, uid: id })); }
+  catch (e) {
+    p.falhou = true; desenhar(true);
+    aviso(e.message === "muitas_mensagens" ? "Muitas mensagens seguidas. Espere um instante." : e.message === "foto_grande" ? "Essa foto é grande demais." : "Não enviou. Confira a internet e tente de novo.");
+  }
+}
+// Reduz a foto no próprio celular: envia rápido e não estoura o limite.
+async function escolherFoto(ev) {
+  const arq = ev.target.files[0]; ev.target.value = ""; if (!arq) return;
+  try {
+    const bmp = await createImageBitmap(arq), k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+    const c = el("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const url = c.toDataURL("image/jpeg", 0.85), blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.85));
+    mandar({ acao: "foto", mime: "image/jpeg", base64: url.slice(url.indexOf(",") + 1) }, uid(), URL.createObjectURL(blob));
+  } catch (e) { console.error(e); aviso("Não consegui abrir essa foto. Tente outra."); }
+}
+async function prefereZap() {
+  try { aplicar(await api("voltar")); } catch { aviso("Sem internet agora. É só abrir o WhatsApp."); }
+  location.href = linkZap();
+}
+
+// ---------- novidades ----------
+async function ler(acao = "ler") {
+  if (S.ocupado || document.hidden) return; S.ocupado = true;
+  try { aplicar(await api(acao)); } catch (e) { console.error(e); if (!S.tela) telaErro(); }
+  S.ocupado = false;
+}
+function telaErro() { app.replaceChildren(el("main", { class: "cheia" }, el("img", { src: "../logo-cruz.png", alt: "Farmanutri" }), el("h1", {}, "Não conseguimos abrir agora"), el("p", {}, "Confira a internet e tente de novo. O seu atendimento continua no WhatsApp."), el("button", { class: "bt", type: "button", onclick: () => entrar() }, "Tentar de novo"), el("a", { class: "bt sec", href: linkZap() }, "Abrir o WhatsApp"))); }
+function entrar() { if (S.tela !== "conversa") S.tela = ""; assinatura = ""; iniciarRelogio(); return ler("entrar"); }
+function iniciarRelogio() { clearInterval(S.relogio); S.relogio = setInterval(() => ler(), S.canal?.ligado ? 25000 : 8000); }
+function parar() { clearInterval(S.relogio); S.relogio = null; }
+// Campainha em tempo real: só avisa que há novidade (sem conteúdo). Se não conectar, a página confere sozinha a cada 8 s.
+let sb = null;
+async function ouvir(topico) {
+  if (!topico || S.canal) return;
+  S.canal = { ligado: false };
+  try {
+    sb ??= (await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm")).createClient(BASE, ANON, { auth: { persistSession: false, autoRefreshToken: false } });
+    sb.channel(topico).on("broadcast", { event: "novo" }, () => { setTimeout(() => ler(), 500); setTimeout(() => ler(), 2500); })
+      .subscribe((st) => { S.canal.ligado = st === "SUBSCRIBED"; if (S.relogio) iniciarRelogio(); });
+  } catch (e) { console.error("tempo real", e); }
+}
+const sair = () => { if (token && S.tela === "conversa") navigator.sendBeacon(`${BASE}/functions/v1/wa-pagina`, new Blob([JSON.stringify({ token, acao: "sair" })], { type: "text/plain" })); };
+document.addEventListener("visibilitychange", () => { if (document.hidden) sair(); else if (S.tela === "conversa") entrar(); });
+addEventListener("pagehide", sair);
+if (token) entrar(); else aplicar({ estado: "expirado" });
+</script>
+</body>
+</html>
