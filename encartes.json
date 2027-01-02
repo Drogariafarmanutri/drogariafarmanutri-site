@@ -1,4 +1,14 @@
 {
-    "atualizado": "2027-01-02T00:00:00-03:00",
-    "encartes": []
+    "atualizado": "2027-01-02T07:00:28-03:00",
+    "encartes": [
+        {
+            "id": "s5dq4w",
+            "titulo": "Oferta do dia",
+            "oferta": true,
+            "imagens": [
+                "encartes/s5dq4w-1-245911b385.jpg"
+            ],
+            "ate": "2027-01-02"
+        }
+    ]
 }
